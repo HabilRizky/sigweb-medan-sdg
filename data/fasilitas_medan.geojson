@@ -1,0 +1,1412 @@
+{
+  "type": "FeatureCollection",
+  "name": "fasilitas_pendidikan_dan_publik_medan",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F01",
+        "nama": "SDN 060805 Medan Kota",
+        "kategori": "SD",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Sisingamangaraja No. 45",
+        "kapasitas_pengguna": 420,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5762,
+        "lng_ref": 98.6868,
+        "dx_m": 0.032,
+        "dy_m": -0.156,
+        "radial_err_m": 0.159
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6868,
+          3.576201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F02",
+        "nama": "SDN 060812 Teladan",
+        "kategori": "SD",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Stadion Teladan No. 12",
+        "kapasitas_pengguna": 385,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5685,
+        "lng_ref": 98.6932,
+        "dx_m": 0.05,
+        "dy_m": 0.281,
+        "radial_err_m": 0.285
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6932,
+          3.568497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F03",
+        "nama": "SD Swasta Harapan 1",
+        "kategori": "SD",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Imam Bonjol No. 35",
+        "kapasitas_pengguna": 510,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5831,
+        "lng_ref": 98.6754,
+        "dx_m": 0.041,
+        "dy_m": -0.819,
+        "radial_err_m": 0.82
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6754,
+          3.583107
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F04",
+        "nama": "SMPN 1 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Bunga Asoka / Jl. Listrik",
+        "kapasitas_pengguna": 890,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5824,
+        "lng_ref": 98.6789,
+        "dx_m": 0.289,
+        "dy_m": -0.204,
+        "radial_err_m": 0.354
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.678897,
+          3.582402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F05",
+        "nama": "SMPN 10 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Stadion Teladan No. 2",
+        "kapasitas_pengguna": 760,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5698,
+        "lng_ref": 98.6915,
+        "dx_m": -0.007,
+        "dy_m": -0.012,
+        "radial_err_m": 0.014
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6915,
+          3.5698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F06",
+        "nama": "SMAN 1 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Teuku Cik Ditiro No. 1",
+        "kapasitas_pengguna": 1120,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5812,
+        "lng_ref": 98.6725,
+        "dx_m": 0.235,
+        "dy_m": 0.512,
+        "radial_err_m": 0.563
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.672498,
+          3.581195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F07",
+        "nama": "SMAN 5 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Pelajar No. 17",
+        "kapasitas_pengguna": 980,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5642,
+        "lng_ref": 98.6948,
+        "dx_m": 0.465,
+        "dy_m": -0.015,
+        "radial_err_m": 0.465
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.694796,
+          3.5642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F08",
+        "nama": "UISU Kampus Induk",
+        "kategori": "Kampus",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Sisingamangaraja Teladan",
+        "kapasitas_pengguna": 6500,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5621,
+        "lng_ref": 98.6939,
+        "dx_m": -0.289,
+        "dy_m": -0.577,
+        "radial_err_m": 0.645
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.693903,
+          3.562105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F09",
+        "nama": "Istana Maimun",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Brigjend Katamso",
+        "kapasitas_pengguna": 1500,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.575,
+        "lng_ref": 98.6839,
+        "dx_m": 0.243,
+        "dy_m": 0.586,
+        "radial_err_m": 0.634
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.683898,
+          3.574995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F10",
+        "nama": "RSUD Dr. Pirngadi Medan",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Kota",
+        "kode_wilayah": "12.71.01",
+        "alamat": "Jl. Prof. H.M. Yamin No. 47",
+        "kapasitas_pengguna": 900,
+        "akreditasi_status": "Rujukan",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5938,
+        "lng_ref": 98.6879,
+        "dx_m": 0.132,
+        "dy_m": -0.123,
+        "radial_err_m": 0.18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.687899,
+          3.593801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F11",
+        "nama": "SDN 060871 Padang Bulan",
+        "kategori": "SD",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Jamin Ginting Km 4",
+        "kapasitas_pengguna": 360,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5655,
+        "lng_ref": 98.6562,
+        "dx_m": 0.397,
+        "dy_m": -0.797,
+        "radial_err_m": 0.89
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.656196,
+          3.565507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F12",
+        "nama": "SDN 060874 Medan Baru",
+        "kategori": "SD",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Darussalam No. 28",
+        "kapasitas_pengguna": 410,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5848,
+        "lng_ref": 98.6584,
+        "dx_m": -0.059,
+        "dy_m": 0.175,
+        "radial_err_m": 0.185
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.658401,
+          3.584798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F13",
+        "nama": "SMPN 7 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. H. Adam Malik No. 12",
+        "kapasitas_pengguna": 820,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5924,
+        "lng_ref": 98.6652,
+        "dx_m": 0.582,
+        "dy_m": -0.19,
+        "radial_err_m": 0.612
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.665195,
+          3.592402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F14",
+        "nama": "SMP Swasta Al-Azhar",
+        "kategori": "SMP",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Pintu Air IV",
+        "kapasitas_pengguna": 640,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5582,
+        "lng_ref": 98.6615,
+        "dx_m": 0.313,
+        "dy_m": 0.054,
+        "radial_err_m": 0.318
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.661497,
+          3.5582
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F15",
+        "nama": "SMAN 2 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Karangsari No. 435",
+        "kapasitas_pengguna": 1080,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5718,
+        "lng_ref": 98.6689,
+        "dx_m": 0.532,
+        "dy_m": -0.627,
+        "radial_err_m": 0.822
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.668895,
+          3.571806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F16",
+        "nama": "SMAN 4 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Gelas No. 12",
+        "kapasitas_pengguna": 1010,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5889,
+        "lng_ref": 98.6611,
+        "dx_m": 0.417,
+        "dy_m": -0.827,
+        "radial_err_m": 0.926
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.661096,
+          3.588907
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F17",
+        "nama": "Universitas Sumatera Utara (USU)",
+        "kategori": "Kampus",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Dr. T. Mansur No. 9",
+        "kapasitas_pengguna": 38000,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5652,
+        "lng_ref": 98.6566,
+        "dx_m": -1.305,
+        "dy_m": -0.373,
+        "radial_err_m": 1.357
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.656612,
+          3.565203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F18",
+        "nama": "RS USU Medan",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Dr. T. Mansur No. 66",
+        "kapasitas_pengguna": 750,
+        "akreditasi_status": "Rujukan",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5625,
+        "lng_ref": 98.6598,
+        "dx_m": -0.385,
+        "dy_m": 0.368,
+        "radial_err_m": 0.533
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.659803,
+          3.562497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F19",
+        "nama": "Lapangan Merdeka Medan",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Balai Kota No. 1",
+        "kapasitas_pengguna": 5000,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5914,
+        "lng_ref": 98.6731,
+        "dx_m": 0.469,
+        "dy_m": -0.68,
+        "radial_err_m": 0.826
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.673096,
+          3.591406
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F20",
+        "nama": "Puskesmas Padang Bulan",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Baru",
+        "kode_wilayah": "12.71.05",
+        "alamat": "Jl. Jamin Ginting No. 55",
+        "kapasitas_pengguna": 320,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2025,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5681,
+        "lng_ref": 98.6531,
+        "dx_m": 0.568,
+        "dy_m": -0.571,
+        "radial_err_m": 0.805
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.653095,
+          3.568105
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F21",
+        "nama": "SDN 060932 Medan Johor",
+        "kategori": "SD",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Karya Wisata No. 18",
+        "kapasitas_pengguna": 445,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5324,
+        "lng_ref": 98.6745,
+        "dx_m": 0.063,
+        "dy_m": -0.217,
+        "radial_err_m": 0.226
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.674499,
+          3.532402
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F22",
+        "nama": "SDN 064988 Pangkalan Masyhur",
+        "kategori": "SD",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Eka Rasmi No. 10",
+        "kapasitas_pengguna": 390,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5389,
+        "lng_ref": 98.6812,
+        "dx_m": 0.172,
+        "dy_m": 0.339,
+        "radial_err_m": 0.38
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.681198,
+          3.538897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F23",
+        "nama": "SD IT Al-Fityan Medan",
+        "kategori": "SD",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Keluarga No. 8",
+        "kapasitas_pengguna": 520,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5415,
+        "lng_ref": 98.6678,
+        "dx_m": 0.455,
+        "dy_m": 0.105,
+        "radial_err_m": 0.467
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.667796,
+          3.541499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F24",
+        "nama": "SMPN 28 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Karya Jaya No. 90",
+        "kapasitas_pengguna": 780,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5295,
+        "lng_ref": 98.6791,
+        "dx_m": 0.461,
+        "dy_m": 0.169,
+        "radial_err_m": 0.491
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.679096,
+          3.529498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F25",
+        "nama": "SMP Swasta Harapan 2",
+        "kategori": "SMP",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Karya Wisata Johor",
+        "kapasitas_pengguna": 610,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5262,
+        "lng_ref": 98.671,
+        "dx_m": -0.229,
+        "dy_m": -0.429,
+        "radial_err_m": 0.486
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.671002,
+          3.526204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F26",
+        "nama": "SMAN 13 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Brigjend Zein Hamid Km 7",
+        "kapasitas_pengguna": 940,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5356,
+        "lng_ref": 98.6884,
+        "dx_m": -0.144,
+        "dy_m": 0.18,
+        "radial_err_m": 0.231
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.688401,
+          3.535598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F27",
+        "nama": "MAN 2 Model Medan (Cab. Johor)",
+        "kategori": "SMA",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Karya Wisata No. 42",
+        "kapasitas_pengguna": 860,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5311,
+        "lng_ref": 98.6732,
+        "dx_m": -0.025,
+        "dy_m": 1.098,
+        "radial_err_m": 1.098
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.6732,
+          3.53109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F28",
+        "nama": "Taman Cadika Pramuka",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Karya Wisata Pangkalan Masyhur",
+        "kapasitas_pengguna": 3200,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5364,
+        "lng_ref": 98.6685,
+        "dx_m": -0.332,
+        "dy_m": -0.619,
+        "radial_err_m": 0.702
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.668503,
+          3.536406
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F29",
+        "nama": "RSUP H. Adam Malik",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Bunga Lau No. 17",
+        "kapasitas_pengguna": 1400,
+        "akreditasi_status": "Rujukan",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5186,
+        "lng_ref": 98.6095,
+        "dx_m": 0.525,
+        "dy_m": 0.641,
+        "radial_err_m": 0.829
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.609495,
+          3.518594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F30",
+        "nama": "Puskesmas Kedai Durian",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Johor",
+        "kode_wilayah": "12.71.11",
+        "alamat": "Jl. Deli Tua No. 15",
+        "kapasitas_pengguna": 280,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2025,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5234,
+        "lng_ref": 98.6852,
+        "dx_m": 0.383,
+        "dy_m": 0.348,
+        "radial_err_m": 0.517
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.685197,
+          3.523397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F31",
+        "nama": "SDN 060901 Helvetia",
+        "kategori": "SD",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Kapten Sumarsono No. 14",
+        "kapasitas_pengguna": 430,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6062,
+        "lng_ref": 98.6341,
+        "dx_m": 0.88,
+        "dy_m": -0.117,
+        "radial_err_m": 0.888
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.634092,
+          3.606201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F32",
+        "nama": "SDN 064023 Helvetia Tengah",
+        "kategori": "SD",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Beringin Raya No. 22",
+        "kapasitas_pengguna": 375,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6118,
+        "lng_ref": 98.6389,
+        "dx_m": -0.658,
+        "dy_m": -0.336,
+        "radial_err_m": 0.739
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.638906,
+          3.611803
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F33",
+        "nama": "SMPN 18 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Kemuning Raya Helvetia",
+        "kapasitas_pengguna": 815,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6145,
+        "lng_ref": 98.6412,
+        "dx_m": 0.625,
+        "dy_m": -0.792,
+        "radial_err_m": 1.009
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.641194,
+          3.614507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F34",
+        "nama": "SMPN 40 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Gaperta Ujung No. 6",
+        "kapasitas_pengguna": 690,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6021,
+        "lng_ref": 98.6258,
+        "dx_m": 0.128,
+        "dy_m": 0.057,
+        "radial_err_m": 0.14
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.625799,
+          3.602099
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F35",
+        "nama": "SMAN 12 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Cempaka Raya Helvetia",
+        "kapasitas_pengguna": 950,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6168,
+        "lng_ref": 98.6365,
+        "dx_m": -0.06,
+        "dy_m": 0.292,
+        "radial_err_m": 0.298
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.636501,
+          3.616797
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F36",
+        "nama": "SMKN 9 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Patriot No. 20A",
+        "kapasitas_pengguna": 1150,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5982,
+        "lng_ref": 98.6285,
+        "dx_m": 0.424,
+        "dy_m": 1.091,
+        "radial_err_m": 1.17
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.628496,
+          3.59819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F37",
+        "nama": "Institut Kesehatan Helvetia",
+        "kategori": "Kampus",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Kapten Sumarsono No. 107",
+        "kapasitas_pengguna": 4200,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6041,
+        "lng_ref": 98.6319,
+        "dx_m": 0.445,
+        "dy_m": -0.375,
+        "radial_err_m": 0.582
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.631896,
+          3.604103
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F38",
+        "nama": "Universitas Dharmawangsa",
+        "kategori": "Kampus",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. K.L. Yos Sudarso No. 224",
+        "kapasitas_pengguna": 3900,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6185,
+        "lng_ref": 98.6645,
+        "dx_m": -0.193,
+        "dy_m": -0.486,
+        "radial_err_m": 0.523
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.664502,
+          3.618504
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F39",
+        "nama": "RSU Sari Mutiara",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Kapten Muslim No. 79",
+        "kapasitas_pengguna": 680,
+        "akreditasi_status": "Rujukan",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5994,
+        "lng_ref": 98.6458,
+        "dx_m": 0.624,
+        "dy_m": -0.353,
+        "radial_err_m": 0.717
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.645794,
+          3.599403
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F40",
+        "nama": "Puskesmas Helvetia",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Helvetia",
+        "kode_wilayah": "12.71.03",
+        "alamat": "Jl. Kemuning Raya No. 1",
+        "kapasitas_pengguna": 310,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2025,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.6132,
+        "lng_ref": 98.6395,
+        "dx_m": 0.072,
+        "dy_m": 0.305,
+        "radial_err_m": 0.313
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.639499,
+          3.613197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F41",
+        "nama": "SDN 060841 Medan Tembung",
+        "kategori": "SD",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Letda Sujono No. 88",
+        "kapasitas_pengguna": 460,
+        "akreditasi_status": "A",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5975,
+        "lng_ref": 98.7124,
+        "dx_m": -0.281,
+        "dy_m": -0.217,
+        "radial_err_m": 0.355
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.712403,
+          3.597502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F42",
+        "nama": "SDN 064965 Bandar Selamat",
+        "kategori": "SD",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Benteng Hulu No. 19",
+        "kapasitas_pengguna": 355,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6012,
+        "lng_ref": 98.7215,
+        "dx_m": -0.884,
+        "dy_m": -0.611,
+        "radial_err_m": 1.075
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.721508,
+          3.601206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F43",
+        "nama": "SMPN 27 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Pancing / Williem Iskandar",
+        "kapasitas_pengguna": 840,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6054,
+        "lng_ref": 98.7168,
+        "dx_m": -0.197,
+        "dy_m": 0.138,
+        "radial_err_m": 0.241
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.716802,
+          3.605399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F44",
+        "nama": "SMPN 37 Medan",
+        "kategori": "SMP",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Letda Sujono Gang Nangka",
+        "kapasitas_pengguna": null,
+        "akreditasi_status": "B",
+        "tahun_update": 2025,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.5961,
+        "lng_ref": 98.7192,
+        "dx_m": 0.754,
+        "dy_m": -0.079,
+        "radial_err_m": 0.758
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.719193,
+          3.596101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F45",
+        "nama": "SMAN 11 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Pertiwi No. 93",
+        "kapasitas_pengguna": 995,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6038,
+        "lng_ref": 98.7042,
+        "dx_m": 0.251,
+        "dy_m": 0.014,
+        "radial_err_m": 0.251
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.704198,
+          3.6038
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F46",
+        "nama": "MAN 1 Medan",
+        "kategori": "SMA",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Williem Iskandar No. 7B",
+        "kapasitas_pengguna": 1240,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6019,
+        "lng_ref": 98.7145,
+        "dx_m": 0.696,
+        "dy_m": 0.377,
+        "radial_err_m": 0.792
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.714494,
+          3.601897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F47",
+        "nama": "UIN Sumatera Utara (Kampus II)",
+        "kategori": "Kampus",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Williem Iskandar Psr. V",
+        "kapasitas_pengguna": 28500,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6008,
+        "lng_ref": 98.7162,
+        "dx_m": 0.258,
+        "dy_m": -0.575,
+        "radial_err_m": 0.63
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.716198,
+          3.600805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F48",
+        "nama": "Universitas Negeri Medan (UNIMED)",
+        "kategori": "Kampus",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Williem Iskandar Psr. V",
+        "kapasitas_pengguna": 24000,
+        "akreditasi_status": "A",
+        "tahun_update": 2026,
+        "sumber": "Dapodik Kemendikbud & Survei GPS 2026",
+        "sdg_terkait": "SDG 4 & 11",
+        "lat_ref": 3.6081,
+        "lng_ref": 98.7148,
+        "dx_m": 0.598,
+        "dy_m": 0.121,
+        "radial_err_m": 0.61
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.714795,
+          3.608099
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F49",
+        "nama": "RS Haji Medan",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Rumah Sakit Haji No. 47",
+        "kapasitas_pengguna": 820,
+        "akreditasi_status": "Rujukan",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.6112,
+        "lng_ref": 98.7234,
+        "dx_m": 0.773,
+        "dy_m": -0.085,
+        "radial_err_m": 0.778
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.723393,
+          3.611201
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F50",
+        "nama": "Stasiun Kereta Api Medan",
+        "kategori": "Layanan Publik",
+        "kecamatan": "Medan Tembung",
+        "kode_wilayah": "12.71.14",
+        "alamat": "Jl. Stasiun No. 1",
+        "kapasitas_pengguna": 6000,
+        "akreditasi_status": "Operasional",
+        "tahun_update": 2026,
+        "sumber": "OpenStreetMap & Survei Lapangan 2026",
+        "sdg_terkait": "SDG 9 & 11",
+        "lat_ref": 3.5917,
+        "lng_ref": 98.6788,
+        "dx_m": 1.165,
+        "dy_m": -0.249,
+        "radial_err_m": 1.191
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67879,
+          3.591702
+        ]
+      }
+    }
+  ]
+}

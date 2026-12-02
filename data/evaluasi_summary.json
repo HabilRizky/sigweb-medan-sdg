@@ -1,0 +1,242 @@
+{
+  "proyek": "SIG Web Pemetaan Fasilitas Pendidikan & Layanan Publik Kota Medan",
+  "mata_kuliah": "Pengembangan SIG Web",
+  "dosen_pengampu": "Dr. Syahriol Sitorus, M.IT",
+  "sub_cpmk": [
+    "Sub-CPMK 7 (Implementasi SIG Web - Proyek Tahap 1)",
+    "Sub-CPMK 8 (Evaluasi Kualitas Data & Hasil Analisis - Proyek Tahap 2)"
+  ],
+  "sdg": [
+    "SDG 4 (Pendidikan Berkualitas)",
+    "SDG 9 (Industri, Inovasi & Infrastruktur)",
+    "SDG 11 (Kota & Permukiman Berkelanjutan)",
+    "SDG 12 (Konsumsi & Produksi Bertanggung Jawab)"
+  ],
+  "uji_posisi": {
+    "n_titik": 50,
+    "skala_peta": "1:5.000",
+    "toleransi_ce90_m": 2.5,
+    "sum_dx2": 11.8499,
+    "sum_dy2": 10.7829,
+    "mse_x": 0.236997,
+    "mse_y": 0.215659,
+    "rmse_x": 0.4868,
+    "rmse_y": 0.4644,
+    "rmse_2d": 0.6728,
+    "ce90": 1.021,
+    "status_toleransi": "LULUS",
+    "mean_dx": 0.1894,
+    "mean_dy": -0.0852,
+    "sigma_acak_x": 0.4485,
+    "sigma_acak_y": 0.4565,
+    "rasio_bias_x": 0.389,
+    "rasio_bias_y": 0.1835,
+    "dominasi_error": "Error Acak (Bias Sistematis Sangat Kecil)",
+    "per_kecamatan": {
+      "Medan Kota": {
+        "n": 10,
+        "rmse_x": 0.2281,
+        "rmse_y": 0.4207,
+        "rmse_2d": 0.4785,
+        "ce90": 0.7262,
+        "mean_dx": 0.1191,
+        "mean_dy": -0.0527
+      },
+      "Medan Baru": {
+        "n": 10,
+        "rmse_x": 0.5872,
+        "rmse_y": 0.5334,
+        "rmse_2d": 0.7933,
+        "ce90": 1.2039,
+        "mean_dx": 0.1529,
+        "mean_dy": -0.3468
+      },
+      "Medan Johor": {
+        "n": 10,
+        "rmse_x": 0.3255,
+        "rmse_y": 0.5039,
+        "rmse_2d": 0.5999,
+        "ce90": 0.9103,
+        "mean_dx": 0.1329,
+        "mean_dy": 0.1615
+      },
+      "Medan Helvetia": {
+        "n": 10,
+        "rmse_x": 0.4927,
+        "rmse_y": 0.5126,
+        "rmse_2d": 0.711,
+        "ce90": 1.0789,
+        "mean_dx": 0.2287,
+        "mean_dy": -0.0714
+      },
+      "Medan Tembung": {
+        "n": 10,
+        "rmse_x": 0.6629,
+        "rmse_y": 0.3166,
+        "rmse_2d": 0.7346,
+        "ce90": 1.1148,
+        "mean_dx": 0.3133,
+        "mean_dy": -0.1166
+      }
+    }
+  },
+  "uji_klasifikasi": {
+    "n_sampel": 120,
+    "kelas": [
+      "Permukiman & Pendidikan",
+      "Ruang Terbuka Hijau",
+      "Komersial & Infrastruktur"
+    ],
+    "matriks_konfusi": [
+      [
+        36,
+        2,
+        2
+      ],
+      [
+        3,
+        35,
+        2
+      ],
+      [
+        2,
+        1,
+        37
+      ]
+    ],
+    "row_totals": [
+      40,
+      40,
+      40
+    ],
+    "col_totals": [
+      41,
+      38,
+      41
+    ],
+    "diagonal": 108,
+    "overall_accuracy": 0.9,
+    "overall_accuracy_pct": 90.0,
+    "pe_numerator": 4800,
+    "pe": 0.3333,
+    "kappa": 0.85,
+    "interpretasi_landis_koch": "Almost Perfect (0,81–1,00)",
+    "producers_accuracy_pct": [
+      90.0,
+      87.5,
+      92.5
+    ],
+    "users_accuracy_pct": [
+      87.8,
+      92.11,
+      90.24
+    ],
+    "status_ambang": "LULUS (OA >= 85% dan Kappa >= 0,80)"
+  },
+  "kelengkapan_dan_topologi": {
+    "total_sel_atribut": 500,
+    "sel_terisi": 499,
+    "completeness_atribut_pct": 99.8,
+    "completeness_record_pct": 98.0,
+    "missing_detail": [
+      {
+        "id": "F44",
+        "field": "kapasitas_pengguna"
+      }
+    ],
+    "topologi_sliver": 0,
+    "topologi_gap": 0,
+    "topologi_overlap": 0,
+    "duplikasi_entitas": 0
+  },
+  "audit_7_dimensi": {
+    "dimensi": [
+      {
+        "dimensi": "Akurasi",
+        "bobot": 25,
+        "skor": 92,
+        "metrik": "CE90 = 1.021 m (<= 2,5 m); OA = 90.0%; Kappa = 0.8500"
+      },
+      {
+        "dimensi": "Kelengkapan",
+        "bobot": 20,
+        "skor": 98,
+        "metrik": "Atribut terisi = 99.8% (499/500); record lengkap 98% (49/50)"
+      },
+      {
+        "dimensi": "Konsistensi",
+        "bobot": 15,
+        "skor": 96,
+        "metrik": "0 sliver, 0 gap, 0 overlap pada 5 poligon tematik; CRS seragam EPSG:4326"
+      },
+      {
+        "dimensi": "Validitas",
+        "bobot": 15,
+        "skor": 100,
+        "metrik": "100% kode wilayah BPS valid (12.71.xx), rentang koordinat valid Kota Medan"
+      },
+      {
+        "dimensi": "Presisi",
+        "bobot": 10,
+        "skor": 90,
+        "metrik": "6 desimal koordinat (~0,11 m), sigma acak x=0.448 m, y=0.457 m"
+      },
+      {
+        "dimensi": "Ketepatan Waktu",
+        "bobot": 10,
+        "skor": 95,
+        "metrik": "100% data tahun 2025–2026 (29 data tahun 2026, 21 data tahun 2025)"
+      },
+      {
+        "dimensi": "Keunikan",
+        "bobot": 5,
+        "skor": 100,
+        "metrik": "0 duplikasi ID dan 0 duplikasi entitas spasial dari 50 fasilitas"
+      }
+    ],
+    "skor_terbobot": 95.5,
+    "kategori": "Sangat Baik (85–100) — Layak dianalisis & dipublikasikan"
+  },
+  "zona_luas": [
+    {
+      "id": "Z01",
+      "nama": "Zona Rawan Banjir DAS Deli (Medan Maimun - Kota)",
+      "tipe": "Kawasan Rawan Banjir",
+      "luas_m2": 1454090.49,
+      "luas_ha": 145.41,
+      "luas_km2": 1.4541
+    },
+    {
+      "id": "Z02",
+      "nama": "Zona Rawan Genangan Medan Johor (DAS Babura)",
+      "tipe": "Kawasan Rawan Banjir",
+      "luas_m2": 1636661.38,
+      "luas_ha": 163.67,
+      "luas_km2": 1.6367
+    },
+    {
+      "id": "Z03",
+      "nama": "Zona Rawan Genangan Medan Helvetia",
+      "tipe": "Kawasan Rawan Banjir",
+      "luas_m2": 1484775.47,
+      "luas_ha": 148.48,
+      "luas_km2": 1.4848
+    },
+    {
+      "id": "Z04",
+      "nama": "RTH Kampus USU & Arboretum",
+      "tipe": "Ruang Terbuka Hijau",
+      "luas_m2": 971944.04,
+      "luas_ha": 97.19,
+      "luas_km2": 0.9719
+    },
+    {
+      "id": "Z05",
+      "nama": "RTH Taman Cadika & Danau Buatan",
+      "tipe": "Ruang Terbuka Hijau",
+      "luas_m2": 303026.58,
+      "luas_ha": 30.3,
+      "luas_km2": 0.303
+    }
+  ]
+}

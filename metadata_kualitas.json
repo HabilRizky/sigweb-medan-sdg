@@ -1,0 +1,48 @@
+{
+  "standard": "ISO 19157:2013 Geographic Information — Data Quality",
+  "dataset_title": "Dataset Spasial Fasilitas Pendidikan, Layanan Publik, dan Zona Tematik Kota Medan",
+  "coordinate_reference_system": "WGS 84 (EPSG:4326)",
+  "target_scale": "1:5.000",
+  "temporal_extent": "2025-01-01 / 2026-12-01",
+  "spatial_extent_bbox": [
+    98.6095,
+    3.5186,
+    98.7234,
+    3.6185
+  ],
+  "lineage": [
+    "1. Akuisisi data lokasi sekolah dari referensi Dapodik Kemendikbud dan OpenStreetMap Kota Medan.",
+    "2. Sampling uji berstrata pada 5 kecamatan (10 titik posisi/kecamatan = 50 titik; 40 sampel poligon/kelas = 120 sampel).",
+    "3. Verifikasi ground truth menggunakan referensi GPS Geodetik (RTK) dan citra satelit resolusi tinggi.",
+    "4. Validasi topologi (sliver/gap/overlap), kelengkapan atribut, dan perhitungan RMSE, CE90, OA, PA, UA, serta Cohen's Kappa."
+  ],
+  "quality_results": {
+    "positional_accuracy": {
+      "rmse_x_m": 0.4868,
+      "rmse_y_m": 0.4644,
+      "rmse_2d_m": 0.6728,
+      "ce90_m": 1.021,
+      "tolerance_m": 2.5,
+      "pass": true
+    },
+    "thematic_accuracy": {
+      "overall_accuracy_pct": 90.0,
+      "cohens_kappa": 0.85,
+      "landis_koch_class": "Almost Perfect (0,81–1,00)",
+      "pass": true
+    },
+    "completeness": {
+      "attribute_completeness_pct": 99.8,
+      "record_completeness_pct": 98.0,
+      "pass": true
+    },
+    "topological_consistency": {
+      "slivers": 0,
+      "gaps": 0,
+      "overlaps": 0,
+      "pass": true
+    },
+    "weighted_quality_score": 95.5,
+    "verdict": "Sangat Baik — Layak Dianalisis & Dipublikasikan"
+  }
+}
