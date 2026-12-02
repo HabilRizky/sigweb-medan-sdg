@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="SIG Web Interaktif Pemetaan Fasilitas Pendidikan & Layanan Publik Kota Medan beserta Dashboard Evaluasi Kualitas Data Spasial (Sub-CPMK 7 & 8 · SDG 4, 9, 11, 12).">
-  <title>SIG Web Kota Medan — Fasilitas Pendidikan, Layanan Publik &amp; Evaluasi Kualitas Data</title>
+  <title>SIG Web Fasilitas Pendidikan &amp; Layanan Publik Kota Medan — SDG 4, 9, 11 &amp; 12</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -18,156 +19,121 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="topbar" aria-label="Navigasi Utama">
-    <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>SIG Web Medan · SDG 4, 9, 11, 12</span>
-      </a>
-      <div class="nav-links">
-        <a href="#peta-interaktif" class="active">🗺️ Peta Interaktif (Tahap 1)</a>
-        <a href="#evaluasi-kualitas">📊 Evaluasi Kualitas (Tahap 2)</a>
-        <a href="#tabel-uji">📋 50 Titik Uji</a>
-        <a href="#keterbatasan">📝 Limitations &amp; SDG</a>
+  <!-- =========================================================
+       TOP WEBGIS HEADER & TOOLBAR (FULL-WIDTH MAP-FIRST)
+       ========================================================= -->
+  <header class="gis-header" aria-label="Toolbar Utama SIG Web">
+    <div class="gis-header-top">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">📍</div>
+        <div>
+          <div class="brand-title">SIG Web Fasilitas Pendidikan &amp; Layanan Publik Kota Medan</div>
+          <div class="brand-sub">SDG 4, 9, 11 &amp; 12 · Evaluasi Kualitas Data Spasial (Sub-CPMK 7 &amp; 8)</div>
+        </div>
+        <span class="count-pill" id="statVisible">50 / 50 fasilitas</span>
       </div>
-      <button class="theme-btn" id="btnTheme" type="button" aria-label="Ganti mode terang atau gelap" title="Ganti Mode Terang/Gelap">🌙</button>
+      <div class="header-right">
+        <a class="btn qa-btn" href="#evaluasi-kualitas">📊 Ringkasan QA (Tahap 2)</a>
+        <button class="theme-btn" id="btnTheme" type="button" aria-label="Ganti mode terang atau gelap" title="Ganti Mode Terang/Gelap">🌙</button>
+      </div>
     </div>
-  </nav>
 
-  <!-- Hero -->
-  <header id="top" class="hero wrap">
-    <div class="pill-row">
-      <span class="pill cyan">Sub-CPMK 7 · Proyek Tahap 1</span>
-      <span class="pill violet">Sub-CPMK 8 · Proyek Tahap 2</span>
-      <span class="pill green">SDG 4 · SDG 9</span>
-      <span class="pill amber">SDG 11 · SDG 12</span>
-    </div>
-    <h1>SIG Web Pemetaan <span class="grad">Fasilitas Pendidikan &amp; Layanan Publik</span> Kota Medan</h1>
-    <div class="hero-problem">
-      <strong>Masalah Spasial &amp; Tujuan Peta:</strong> Memetakan persebaran fasilitas pendidikan (SD, SMP, SMA/MA, Kampus), layanan publik/kesehatan, serta zona rawan banjir dan ruang terbuka hijau (RTH) di 5 kecamatan Kota Medan secara interaktif, sekaligus menguji kualitas posisi (RMSE/CE90) dan klasifikasi (OA/Kappa) agar layak dijadikan dasar perencanaan pembangunan berkelanjutan.
+    <div class="gis-controls" role="toolbar" aria-label="Filter dan Alat Peta">
+      <select id="catFilter" class="ctrl-select" aria-label="Filter Jenjang atau Kategori">
+        <option value="ALL">Semua Jenjang / Kategori</option>
+        <option value="SD">SD (Sekolah Dasar)</option>
+        <option value="SMP">SMP</option>
+        <option value="SMA">SMA / SMK / MA</option>
+        <option value="Kampus">Perguruan Tinggi / Kampus</option>
+        <option value="Layanan Publik">Layanan Publik &amp; RS</option>
+      </select>
+
+      <select id="kecFilter" class="ctrl-select" aria-label="Filter Kecamatan">
+        <option value="ALL">Semua Kecamatan (5 Strata)</option>
+        <option value="Medan Kota">Medan Kota</option>
+        <option value="Medan Baru">Medan Baru</option>
+        <option value="Medan Johor">Medan Johor</option>
+        <option value="Medan Helvetia">Medan Helvetia</option>
+        <option value="Medan Tembung">Medan Tembung</option>
+      </select>
+
+      <input id="searchInput" class="ctrl-input" type="search" placeholder="Cari nama sekolah, RS, kecamatan…" autocomplete="off" aria-label="Cari fasilitas">
+
+      <button type="button" class="btn active" data-mode="explore">🧭 Jelajah</button>
+      <button type="button" class="btn" id="btnLocate">🛰️ Lokasi Saya</button>
+      <button type="button" class="btn warn" data-mode="distance">📏 Ukur Jarak</button>
+      <button type="button" class="btn ok" data-mode="area">⬡ Ukur Luas</button>
+      <button type="button" class="btn violet" data-mode="ppgis">📌 Lapor PPGIS</button>
+      <button type="button" class="btn" id="btnToggleError">🎯 Sebaran Error</button>
+      <button type="button" class="btn" id="btnResetMap">↺ Bersihkan</button>
     </div>
   </header>
 
+  <!-- =========================================================
+       PROYEK TAHAP 1 — FULL-VIEWPORT INTERACTIVE MAP
+       ========================================================= -->
+  <div id="peta-interaktif" class="map-stage" role="region" aria-label="Peta Interaktif Kota Medan">
+    <div id="map"></div>
+
+    <!-- Floating Status Banner -->
+    <div class="map-banner" id="mapBanner" aria-live="polite">
+      Menampilkan <b>50 fasilitas</b> &amp; <b>50 titik uji posisi</b> Kota Medan (CE90 = 1,021 m · Kappa = 0,850).
+    </div>
+
+    <!-- Floating Collapsible Legend -->
+    <aside class="floating-legend" aria-label="Legenda Peta">
+      <div class="fl-head">
+        <h3>Legenda Peta</h3>
+        <button type="button" class="fl-toggle" id="btnLegendToggle">Sembunyikan ▾</button>
+      </div>
+      <div class="fl-body" id="legendBody">
+        <div>
+          <div class="fl-section-title">Sebaran Fasilitas (Tahap 1)</div>
+          <div class="fl-item"><span class="swatch" style="background:#38bdf8"></span> Sekolah Dasar (SD)</div>
+          <div class="fl-item"><span class="swatch" style="background:#34d399"></span> Sekolah Menengah Pertama (SMP)</div>
+          <div class="fl-item"><span class="swatch" style="background:#fbbf24"></span> SMA / SMK / MA</div>
+          <div class="fl-item"><span class="swatch" style="background:#a78bfa"></span> Perguruan Tinggi / Kampus</div>
+          <div class="fl-item"><span class="swatch" style="background:#f87171"></span> Layanan Publik &amp; RS</div>
+        </div>
+        <div>
+          <div class="fl-section-title">Zona Tematik &amp; Uji Posisi (Tahap 2)</div>
+          <div class="fl-item"><span class="swatch poly" style="background:rgba(248,113,113,0.45);border-color:#f87171"></span> Zona Rawan Banjir (3 poligon)</div>
+          <div class="fl-item"><span class="swatch poly" style="background:rgba(52,211,153,0.45);border-color:#34d399"></span> Ruang Terbuka Hijau / RTH (2 poligon)</div>
+          <div class="fl-item"><span class="swatch" style="background:#34d399"></span> Error Rendah (≤ 0,70 m)</div>
+          <div class="fl-item"><span class="swatch" style="background:#fbbf24"></span> Error Sedang (0,71–1,02 m)</div>
+          <div class="fl-item"><span class="swatch" style="background:#f472b6"></span> Error &gt; CE90 (1,02–2,50 m)</div>
+        </div>
+        <div class="fl-foot">
+          <strong>Sumber:</strong> Dapodik Kemendikbud, OpenStreetMap Medan (2025–2026) &amp; Uji GPS RTK · CRS: WGS 84 (EPSG:4326) · Skala 1:5.000.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Live Coordinates -->
+    <div class="coords-pill" id="statCoords">Lat 3.57800, Lng 98.67500</div>
+  </div>
+
+  <!-- =========================================================
+       PROYEK TAHAP 2 — DASHBOARD EVALUASI KUALITAS DATA (QA)
+       ========================================================= -->
   <main class="wrap">
+    <div class="problem-strip">
+      <strong>Masalah Spasial &amp; Tujuan Peta:</strong> Memetakan persebaran fasilitas pendidikan (SD, SMP, SMA/MA, Kampus), layanan publik/kesehatan, serta zona rawan banjir dan RTH di 5 kecamatan Kota Medan secara interaktif, sekaligus menguji kualitas posisi (RMSE/CE90) dan klasifikasi (OA/Kappa) agar layak dijadikan dasar perencanaan pembangunan berkelanjutan (SDG 4, 9, 11 &amp; 12).
+    </div>
 
-    <!-- =========================================================
-         PROYEK TAHAP 1 — PETA INTERAKTIF LEAFLET
-         ========================================================= -->
-    <section id="peta-interaktif" aria-labelledby="heading-tahap1">
-      <div class="sec-head">
-        <div class="sec-title">
-          <div class="sec-ico" aria-hidden="true">🗺️</div>
-          <div>
-            <h2 id="heading-tahap1">Proyek Tahap 1 — Peta Interaktif SIG Web</h2>
-            <p class="sec-sub">50 fasilitas pendidikan &amp; layanan publik + 5 poligon zona tematik Kota Medan (Leaflet, GeoJSON, Haversine, Spherical Shoelace, Geolocation, PPGIS).</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="map-workspace">
-        <!-- Sidebar Filter, Search & Legend -->
-        <aside class="sidebar" aria-label="Filter dan Legenda Peta">
-          <div class="sb-block">
-            <h3>🔍 Pencarian &amp; Filter Kecamatan</h3>
-            <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">Cari nama fasilitas atau alamat</label>
-            <input id="searchInput" class="input-ctrl" type="search" placeholder="Cari sekolah, rumah sakit, jalan…" autocomplete="off" style="margin-bottom:8px">
-            <label for="kecFilter" class="sr-only" style="position:absolute;left:-9999px">Filter Kecamatan</label>
-            <select id="kecFilter" class="select-ctrl" aria-label="Pilih Kecamatan">
-              <option value="ALL">Semua Kecamatan (5 Strata)</option>
-              <option value="Medan Kota">Medan Kota (12.71.01)</option>
-              <option value="Medan Baru">Medan Baru (12.71.05)</option>
-              <option value="Medan Johor">Medan Johor (12.71.11)</option>
-              <option value="Medan Helvetia">Medan Helvetia (12.71.03)</option>
-              <option value="Medan Tembung">Medan Tembung (12.71.14)</option>
-            </select>
-          </div>
-
-          <div class="sb-block">
-            <h3>🏷️ Filter Kategori</h3>
-            <div class="chip-group" id="catChips" role="group" aria-label="Filter kategori fasilitas">
-              <button type="button" class="chip active" data-cat="ALL">Semua</button>
-              <button type="button" class="chip" data-cat="SD"><span class="dot-sm" style="background:#38bdf8"></span>SD</button>
-              <button type="button" class="chip" data-cat="SMP"><span class="dot-sm" style="background:#34d399"></span>SMP</button>
-              <button type="button" class="chip" data-cat="SMA"><span class="dot-sm" style="background:#fbbf24"></span>SMA/MA</button>
-              <button type="button" class="chip" data-cat="Kampus"><span class="dot-sm" style="background:#a78bfa"></span>Kampus</button>
-              <button type="button" class="chip" data-cat="Layanan Publik"><span class="dot-sm" style="background:#f87171"></span>Publik/RS</button>
-            </div>
-          </div>
-
-          <div class="mini-stats">
-            <div class="mini-stat">
-              <div class="val" id="statVisible">50</div>
-              <div class="lbl">Titik Tampil</div>
-            </div>
-            <div class="mini-stat">
-              <div class="val" id="statCapacity">—</div>
-              <div class="lbl">Total Kapasitas</div>
-            </div>
-          </div>
-
-          <div class="sb-block">
-            <h3>📍 Daftar Fasilitas (Klik untuk Zoom)</h3>
-            <div class="facility-list" id="facilityList" aria-live="polite"></div>
-          </div>
-
-          <div class="sb-block">
-            <h3>🎨 Legenda Simbol</h3>
-            <div class="legend-list">
-              <div class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span> Sekolah Dasar (SD) — SDG 4</div>
-              <div class="legend-item"><span class="legend-swatch" style="background:#34d399"></span> Sekolah Menengah Pertama (SMP) — SDG 4</div>
-              <div class="legend-item"><span class="legend-swatch" style="background:#fbbf24"></span> SMA / SMK / MA — SDG 4</div>
-              <div class="legend-item"><span class="legend-swatch" style="background:#a78bfa"></span> Perguruan Tinggi / Kampus — SDG 4 &amp; 9</div>
-              <div class="legend-item"><span class="legend-swatch" style="background:#f87171"></span> Layanan Publik &amp; RS — SDG 11</div>
-              <div class="legend-item"><span class="legend-swatch poly" style="background:rgba(248,113,113,0.45);border-color:#f87171"></span> Poligon Zona Rawan Banjir — SDG 9 &amp; 11</div>
-              <div class="legend-item"><span class="legend-swatch poly" style="background:rgba(52,211,153,0.45);border-color:#34d399"></span> Poligon Ruang Terbuka Hijau (RTH) — SDG 11</div>
-              <div class="legend-item"><span class="legend-swatch" style="background:#f472b6"></span> Residual Error Posisi (Uji Tahap 2)</div>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Interactive Map Panel -->
-        <div class="map-panel">
-          <div class="toolbar" role="toolbar" aria-label="Alat interaksi peta">
-            <button type="button" class="btn active" data-mode="explore">🧭 Jelajah</button>
-            <button type="button" class="btn warn" data-mode="distance">📏 Ukur Jarak (Haversine)</button>
-            <button type="button" class="btn ok" data-mode="area">⬡ Ukur Luas (Shoelace)</button>
-            <button type="button" class="btn violet" data-mode="ppgis">📌 Lapor Warga (PPGIS)</button>
-            <button type="button" class="btn" id="btnLocate">🛰️ Lokasi Saya</button>
-            <button type="button" class="btn" id="btnToggleError">🎯 Sebaran Error (Tahap 2)</button>
-            <button type="button" class="btn" id="btnResetMap">✖ Bersihkan Ukur</button>
-          </div>
-
-          <div id="map" role="region" aria-label="Peta Interaktif Kota Medan"></div>
-
-          <div class="statusbar" aria-live="polite">
-            <span>Mode: <b id="statMode">Jelajah</b></span>
-            <span>Koordinat Kursor: <b id="statCoords" class="mono">3.5952, 98.6722</b></span>
-            <span id="statMsg">Klik marker atau poligon untuk melihat detail atribut dan hasil uji kualitas.</span>
-          </div>
-          <div class="attrib-bar">
-            <span><strong>Sumber Data:</strong> Dapodik Kemendikbud, OpenStreetMap Contributors, Survei Lapangan GPS &amp; Referensi RTK (2025–2026) · CRS: WGS 84 (EPSG:4326)</span>
-            <span>Skala Uji: <strong>1:5.000</strong> (Toleransi CE90 ≤ 2,50 m)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         PROYEK TAHAP 2 — DASHBOARD EVALUASI KUALITAS DATA
-         ========================================================= -->
     <section id="evaluasi-kualitas" aria-labelledby="heading-tahap2">
       <div class="sec-head">
         <div class="sec-title">
           <div class="sec-ico" aria-hidden="true">📊</div>
           <div>
-            <h2 id="heading-tahap2">Proyek Tahap 2 — Evaluasi Kualitas Data &amp; Hasil Analisis</h2>
+            <h2 id="heading-tahap2">Ringkasan QA — Evaluasi Kualitas Data &amp; Hasil Analisis (Proyek Tahap 2)</h2>
             <p class="sec-sub">Uji akurasi posisi berstrata (50 titik), akurasi klasifikasi (120 sampel poligon), kelengkapan, topologi, dan audit 7 dimensi ISO 19157.</p>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a class="btn" href="data/fasilitas_medan.geojson" target="_blank" rel="noopener">📄 GeoJSON Fasilitas</a>
-          <a class="btn" href="data/uji_posisi_50titik.csv" target="_blank" rel="noopener">📄 CSV 50 Titik Uji</a>
+          <a class="btn" href="#peta-interaktif">⬆️ Kembali ke Peta</a>
+          <a class="btn" href="data/fasilitas_medan.geojson" target="_blank" rel="noopener">📄 GeoJSON</a>
+          <a class="btn" href="data/uji_posisi_50titik.csv" target="_blank" rel="noopener">📄 CSV 50 Titik</a>
           <a class="btn" href="metadata_kualitas.json" target="_blank" rel="noopener">📄 Metadata ISO 19157</a>
         </div>
       </div>
@@ -175,11 +141,11 @@
       <!-- KPI Cards -->
       <div class="kpi-grid" id="kpiGrid"></div>
 
-      <!-- Charts: Residual Scatter + Per-District RMSE/CE90 -->
+      <!-- Charts -->
       <div class="grid-2">
         <div class="card">
           <h3>🎯 Plot Sebaran Residual Posisi (dx vs dy · n = 50)</h3>
-          <p class="desc">Lingkaran hijau = radius CE90 (<strong id="txtCe90">1,021 m</strong>); lingkaran kuning putus-putus = batas toleransi skala 1:5.000 (<strong>2,50 m</strong>); bintang merah muda = mean bias.</p>
+          <p class="desc">Lingkaran hijau = radius CE90 (<strong id="txtCe90">1,021 m</strong>); lingkaran kuning putus-putus = toleransi skala 1:5.000 (<strong>2,50 m</strong>); titik merah muda = mean bias.</p>
           <div class="chart-box">
             <canvas id="scatterCanvas" width="560" height="340" aria-label="Grafik sebaran residual dx terhadap dy"></canvas>
           </div>
@@ -196,7 +162,7 @@
         </div>
       </div>
 
-      <!-- Confusion Matrix + 7 Dimensions Audit -->
+      <!-- Confusion Matrix & 7 Dimensions -->
       <div class="grid-2">
         <div class="card">
           <h3>🧩 Matriks Konfusi Klasifikasi (n = 120 Sampel Berstrata)</h3>
@@ -215,33 +181,31 @@
 
         <div class="card">
           <h3>⚖️ Audit 7 Dimensi Kualitas Data (Skor Berbobot)</h3>
-          <p class="desc">Penilaian komprehensif sebelum publikasi hasil analisis — Skor akhir <strong id="txtWeightedScore">95,5 / 100</strong> (<span class="badge ok">Sangat Baik</span>).</p>
+          <p class="desc">Skor akhir <strong id="txtWeightedScore">95,5 / 100</strong> (<span class="badge ok">Sangat Baik</span> — Layak dianalisis &amp; dipublikasikan).</p>
           <div id="dimBars"></div>
           <div id="topoSummary" style="margin-top:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:9px;font-size:0.79rem;color:var(--muted-2)"></div>
         </div>
       </div>
 
-      <!-- Polygon Area Results (Spherical Shoelace) -->
+      <!-- Zona Area Table -->
       <div class="card" style="margin-bottom:14px">
         <h3>📐 Hasil Perhitungan Luas Poligon Tematik (Metode Spherical Shoelace)</h3>
-        <p class="desc">Luas zona rawan banjir dan ruang terbuka hijau dihitung menggunakan algoritma Spherical Shoelace pada ellipsoid WGS 84 (R = 6.378.137 m) dengan validasi 0 error topologi.</p>
+        <p class="desc">Luas zona rawan banjir dan ruang terbuka hijau pada ellipsoid WGS 84 (R = 6.378.137 m) dengan validasi 0 error topologi.</p>
         <div class="table-wrap" id="zonaTableWrap"></div>
       </div>
     </section>
 
-    <!-- =========================================================
-         TABEL 50 TITIK UJI POSISI
-         ========================================================= -->
+    <!-- 50 Test Points Table -->
     <section id="tabel-uji" aria-labelledby="heading-tabel">
       <div class="sec-head">
         <div class="sec-title">
           <div class="sec-ico" aria-hidden="true">📋</div>
           <div>
             <h2 id="heading-tabel">Data 50 Titik Uji Akurasi Posisi (Ground Truth vs Observasi)</h2>
-            <p class="sec-sub">Filter berdasarkan kecamatan dan klik tombol "Zoom" untuk meninjau lokasi serta vektor pergeseran pada peta.</p>
+            <p class="sec-sub">Klik tombol "Zoom" untuk langsung melompat ke lokasi titik dan melihat lingkaran residual pada peta.</p>
           </div>
         </div>
-        <select id="tblKecFilter" class="select-ctrl" style="max-width:240px" aria-label="Filter kecamatan pada tabel 50 titik uji">
+        <select id="tblKecFilter" class="ctrl-select" aria-label="Filter kecamatan pada tabel 50 titik uji">
           <option value="ALL">Semua Kecamatan (50 titik)</option>
           <option value="Medan Kota">Medan Kota (10 titik)</option>
           <option value="Medan Baru">Medan Baru (10 titik)</option>
@@ -251,18 +215,11 @@
         </select>
       </div>
       <div class="card">
-        <div class="table-wrap" style="max-height:380px;overflow-y:auto">
-          <table class="data-table" id="testPointsTable">
+        <div class="table-wrap" style="max-height:360px;overflow-y:auto">
+          <table class="data-table">
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Nama Fasilitas</th>
-                <th>Kecamatan</th>
-                <th>Lat/Lng Obs</th>
-                <th>dx (m)</th>
-                <th>dy (m)</th>
-                <th>Error Radial (m)</th>
-                <th>Aksi</th>
+                <th>ID</th><th>Nama Fasilitas</th><th>Kecamatan</th><th>Lat/Lng Obs</th><th>dx (m)</th><th>dy (m)</th><th>Error Radial</th><th>Aksi</th>
               </tr>
             </thead>
             <tbody id="testPointsBody"></tbody>
@@ -271,16 +228,14 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         LIMITATIONS, RECOMMENDATIONS & SDG IMPACT
-         ========================================================= -->
+    <!-- Limitations & SDG -->
     <section id="keterbatasan" aria-labelledby="heading-limit">
       <div class="sec-head">
         <div class="sec-title">
           <div class="sec-ico" aria-hidden="true">📝</div>
           <div>
             <h2 id="heading-limit">Keterbatasan (Limitations), Rekomendasi &amp; Keterkaitan SDG</h2>
-            <p class="sec-sub">Dokumentasi transparansi kualitas data dan dampak terhadap Tujuan Pembangunan Berkelanjutan.</p>
+            <p class="sec-sub">Transparansi mutu data dan kontribusi terhadap Tujuan Pembangunan Berkelanjutan.</p>
           </div>
         </div>
       </div>
@@ -289,19 +244,19 @@
         <div class="card">
           <h3>⚠️ Keterbatasan Data (Limitations)</h3>
           <ul class="list-clean">
-            <li><strong>Cakupan Spasial:</strong> Sampel uji berstrata saat ini mencakup 5 kecamatan prioritas (50 titik posisi &amp; 120 poligon) dari total 21 kecamatan di Kota Medan.</li>
-            <li><strong>Kelengkapan Atribut Sekunder:</strong> Terdapat 1 entitas (<code>F44 — SMPN 37 Medan</code>) yang belum memiliki data kapasitas siswa terverifikasi (completeness record 98,0%; completeness sel atribut 99,8%).</li>
-            <li><strong>Bias Mikro Regional:</strong> Pada Kecamatan Medan Tembung terdeteksi mean dx sebesar +0,313 m (masih jauh di bawah toleransi, namun sedikit lebih tinggi dibanding kecamatan lain akibat efek multipath bangunan padat).</li>
-            <li><strong>Sifat Statis Klien:</strong> Laporan partisipatif warga (PPGIS) pada demo GitHub Pages tersimpan di <code>localStorage</code> peramban dan belum terhubung ke basis data PostGIS/WFS produksi.</li>
+            <li><strong>Cakupan Spasial:</strong> Sampel uji berstrata mencakup 5 kecamatan prioritas (50 titik posisi &amp; 120 poligon) dari 21 kecamatan Kota Medan.</li>
+            <li><strong>Atribut Sekunder Kosong:</strong> Terdapat 1 entitas (<code>F44 — SMPN 37 Medan</code>) yang kapasitas siswanya belum terverifikasi (completeness atribut 99,8%; record 98,0%).</li>
+            <li><strong>Bias Mikro Multipath:</strong> Medan Tembung menunjukkan mean dx +0,313 m akibat efek pantulan bangunan padat, meski CE90-nya tetap jauh di bawah batas 2,50 m.</li>
+            <li><strong>Penyimpanan PPGIS Klien:</strong> Pada demo statis GitHub Pages, laporan warga disimpan di <code>localStorage</code> peramban dan belum terhubung ke server PostGIS/WFS produksi.</li>
           </ul>
         </div>
         <div class="card">
           <h3>✅ Rekomendasi Tindakan Perbaikan</h3>
           <ul class="list-clean">
-            <li><strong>Lengkapi Atribut Kosong:</strong> Lakukan verifikasi lapangan atau sinkronisasi API Dapodik untuk mengisi kapasitas siswa <code>F44 (SMPN 37 Medan)</code> hingga completeness mencapai 100%.</li>
-            <li><strong>Perluasan Sampling Berstrata:</strong> Tambah 10 titik uji per kecamatan pada 16 kecamatan tersisa agar evaluasi merepresentasikan seluruh wilayah administratif Kota Medan.</li>
-            <li><strong>Kalibrasi Multipath:</strong> Gunakan metode pengukuran RTK dengan waktu observasi lebih lama di koridor bangunan padat (Medan Tembung &amp; Medan Baru) untuk menekan error acak.</li>
-            <li><strong>Integrasi Backend PPGIS:</strong> Migrasikan penyimpanan laporan warga ke PostgreSQL/PostGIS dengan layanan WFS-T serta moderasi admin dinas terkait.</li>
+            <li><strong>Lengkapi Atribut F44:</strong> Verifikasi kapasitas siswa SMPN 37 Medan melalui sinkronisasi Dapodik hingga completeness mencapai 100%.</li>
+            <li><strong>Perluasan Sampling:</strong> Tambah 10 titik uji pada 16 kecamatan tersisa agar mencakup seluruh wilayah Kota Medan.</li>
+            <li><strong>Kalibrasi Multipath:</strong> Perpanjang durasi pengamatan GPS RTK pada koridor bangunan padat.</li>
+            <li><strong>Integrasi PostGIS/WFS-T:</strong> Migrasi pelaporan PPGIS ke basis data spasial terpusat dengan moderasi dinas terkait.</li>
           </ul>
         </div>
       </div>
@@ -311,24 +266,23 @@
         <div class="sdg-grid" style="margin-top:10px">
           <div class="sdg-box">
             <h4 style="color:var(--red)">🎓 SDG 4 · Pendidikan Berkualitas</h4>
-            <p>Data lokasi sekolah (SD, SMP, SMA, Kampus) tervalidasi dengan CE90 = 1,021 m memastikan analisis pemerataan zonasi PPDB dan akses pendidikan tepat sasaran.</p>
+            <p>Data sekolah tervalidasi (CE90 = 1,021 m) memastikan evaluasi zonasi PPDB dan pemerataan akses pendidikan tepat sasaran.</p>
           </div>
           <div class="sdg-box">
             <h4 style="color:var(--violet)">🏭 SDG 9 · Industri, Inovasi &amp; Infrastruktur</h4>
-            <p>Pemanfaatan SIG Web terbuka (Leaflet, GeoJSON, standar ISO 19157) membangun infrastruktur digital publik yang transparan, interoperabel, dan mendukung perencanaan drainase.</p>
+            <p>SIG Web terbuka (Leaflet, GeoJSON, ISO 19157) serta pemetaan luas zona banjir mendukung perencanaan drainase dan infrastruktur digital.</p>
           </div>
           <div class="sdg-box">
             <h4 style="color:var(--amber)">🏙️ SDG 11 · Kota Berkelanjutan</h4>
-            <p>Integrasi peta fasilitas publik, zona rawan banjir, ruang terbuka hijau, pengukuran jarak Haversine, serta fitur PPGIS memperkuat ketahanan kota dan partisipasi warga.</p>
+            <p>Integrasi layanan publik, jarak darurat Haversine, RTH, dan PPGIS memperkuat ketahanan kota serta partisipasi warga.</p>
           </div>
           <div class="sdg-box">
             <h4 style="color:var(--green)">♻️ SDG 12 · Konsumsi &amp; Produksi Bertanggung Jawab</h4>
-            <p>Audit kualitas data 7 dimensi dan metadata kualitas yang dapat diaudit menjamin ketertelusuran (traceability) sumber data spasial untuk pengambilan keputusan bertanggung jawab.</p>
+            <p>Audit 7 dimensi &amp; metadata kualitas yang dapat diaudit menjamin ketertelusuran (traceability) sumber data spasial.</p>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- PPGIS Modal -->
@@ -339,11 +293,11 @@
       <form id="ppgisForm">
         <div class="form-field">
           <label for="ppgisName">Nama Lokasi / Judul Laporan</label>
-          <input id="ppgisName" class="input-ctrl" required placeholder="Contoh: Genangan Drainase Jl. Pancing / Usulan RTH">
+          <input id="ppgisName" class="ctrl-input" style="max-width:100%" required placeholder="Contoh: Genangan Drainase Jl. Pancing">
         </div>
         <div class="form-field">
           <label for="ppgisCat">Kategori Laporan</label>
-          <select id="ppgisCat" class="select-ctrl">
+          <select id="ppgisCat" class="ctrl-select">
             <option value="Fasilitas Pendidikan">Fasilitas Pendidikan (SDG 4)</option>
             <option value="Infrastruktur / Drainase">Infrastruktur / Drainase (SDG 9)</option>
             <option value="Laporan Lingkungan / Banjir">Laporan Lingkungan / Banjir (SDG 11)</option>
@@ -352,7 +306,7 @@
         </div>
         <div class="form-field">
           <label for="ppgisNote">Keterangan Singkat</label>
-          <input id="ppgisNote" class="input-ctrl" required placeholder="Deskripsi kondisi lapangan">
+          <input id="ppgisNote" class="ctrl-input" style="max-width:100%" required placeholder="Deskripsi kondisi lapangan">
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
           <button type="button" class="btn" id="btnCancelPpgis">Batal</button>
@@ -363,8 +317,8 @@
   </div>
 
   <footer>
-    <strong>Proyek SIG Web Tahap 1 &amp; Tahap 2</strong> · Mata Kuliah Pengembangan SIG Web · Dosen Pengampu: <strong>Dr. Syahriol Sitorus, M.IT</strong><br>
-    Sub-CPMK 7 (Leaflet Interaktif · SDG 9 &amp; 11) &amp; Sub-CPMK 8 (Evaluasi Kualitas Data · SDG 4 &amp; 12) · Data: OpenStreetMap &amp; Survei Spasial Kota Medan
+    <strong>Proyek SIG Web Tahap 1 &amp; Tahap 2</strong> · Habil Rizky · Dosen Pengampu: <strong>Dr. Syahriol Sitorus, M.IT</strong><br>
+    Sub-CPMK 7 (Leaflet Interaktif · SDG 9 &amp; 11) &amp; Sub-CPMK 8 (Evaluasi Kualitas Data · SDG 4 &amp; 12)
   </footer>
 
   <div id="toast" role="status" aria-live="polite">OK</div>
@@ -374,4 +328,3 @@
   <script src="js/app.js"></script>
 </body>
 </html>
-

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SIG Web Kota Medan — Main Application Logic
+   SIG Web Kota Medan — Full-Viewport Map + QA Dashboard Logic
    Proyek Tahap 1 (Sub-CPMK 7) & Proyek Tahap 2 (Sub-CPMK 8)
    ========================================================================== */
 (function () {
@@ -22,7 +22,6 @@
   let searchQuery = '';
   let showErrorLayer = false;
 
-  // Map Layers
   let categoryLayers = {};
   let floodLayer = null;
   let rthLayer = null;
@@ -32,11 +31,9 @@
   let locateLayer = null;
   let markerById = {};
 
-  // Measurement state
   let measurePoints = [];
   let pendingPpgisLatLng = null;
 
-  // Toast helper
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   function toast(msg) {
@@ -66,7 +63,15 @@
     toast(next === 'light' ? '☀️ Mode Terang aktif' : '🌙 Mode Gelap aktif');
   });
 
-  // Load Data (fetch GeoJSON/JSON with seamless fallback to SIG_DATA for file://)
+  // Collapsible Legend Toggle
+  const btnLegendToggle = document.getElementById('btnLegendToggle');
+  const legendBody = document.getElementById('legendBody');
+  btnLegendToggle.addEventListener('click', () => {
+    const collapsed = legendBody.classList.toggle('collapsed');
+    btnLegendToggle.textContent = collapsed ? 'Tampilkan ▸' : 'Sembunyikan ▾';
+  });
+
+  // Load Data (HTTP fetch with seamless file:// fallback)
   async function loadAllData() {
     try {
       const [r1, r2, r3] = await Promise.all([
@@ -86,7 +91,7 @@
     }
   }
 
-  // Geometry helpers
+  // Geometry Calculations
   function haversineMeters(lat1, lon1, lat2, lon2) {
     const R = 6371000;
     const toRad = d => d * Math.PI / 180;
@@ -122,10 +127,10 @@
   }
 
   function makeCircleIcon(color, size) {
-    const s = size || 14;
+    const s = size || 15;
     return L.divIcon({
       className: '',
-      html: `<div style="width:${s}px;height:${s}px;border-radius:50%;background:${color};border:2px solid #ffffff;box-shadow:0 0 0 3px ${color}44,0 2px 6px rgba(0,0,0,.45)"></div>`,
+      html: `<div style="width:${s}px;height:${s}px;border-radius:50%;background:${color};border:2px solid #0b1424;box-shadow:0 0 0 2px rgba(255,255,255,0.85),0 2px 6px rgba(0,0,0,.45)"></div>`,
       iconSize: [s, s],
       iconAnchor: [s / 2, s / 2],
       popupAnchor: [0, -s / 2 - 2]
@@ -133,45 +138,77 @@
   }
 
   // =========================================================================
-  // STAGE 1: INTERACTIVE LEAFLET MAP
+  // STAGE 1: FULL-VIEWPORT LEAFLET MAP (WITH AUTO-FALLBACK ANTI-403 BASEMAP)
   // =========================================================================
   function initMap(data) {
     map = L.map('map', {
       center: [3.578, 98.675],
-      zoom: 12,
+      zoom: 13,
       zoomControl: true
     });
 
+    // CARTO Voyager works reliably on BOTH file:// and HTTPS without 403 Referer block!
+    const cartoVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 20,
+      subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    });
+
+    const osmStandard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    });
+
+    const cartoDark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 20,
+      subdomains: 'abcd',
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    });
+
+    const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
+    });
+
+    // Auto-fallback: if OSM returns 403 (e.g. opened via file://), switch seamlessly to CARTO Voyager
+    let osmFallbackTriggered = false;
+    osmStandard.on('tileerror', () => {
+      if (!osmFallbackTriggered && map.hasLayer(osmStandard)) {
+        osmFallbackTriggered = true;
+        map.removeLayer(osmStandard);
+        cartoVoyager.addTo(map);
+        toast('🗺️ Beralih otomatis ke CARTO Voyager (anti-403 lokal)');
+      }
+    });
+
+    // Use CARTO Voyager on file:// so it NEVER shows 403; on HTTPS/localhost use OSM Standard (like standard OSM look) with Voyager ready!
+    const isFileProtocol = window.location.protocol === 'file:';
+    if (isFileProtocol) {
+      cartoVoyager.addTo(map);
+    } else {
+      osmStandard.addTo(map);
+    }
+
     const basemaps = {
-      'OpenStreetMap': L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-      }),
-      'CARTO Dark': L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 20,
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }),
-      'Esri Satellite': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19,
-        attribution: 'Tiles &copy; Esri'
-      })
+      'Peta Jalan (CARTO Voyager)': cartoVoyager,
+      'OpenStreetMap Standard': osmStandard,
+      'CARTO Dark': cartoDark,
+      'Esri Satellite': esriSat
     };
 
-    basemaps['OpenStreetMap'].addTo(map);
-    L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(map);
+    L.control.scale({ metric: true, imperial: false, position: 'bottomright' }).addTo(map);
 
-    // Initialize category layer groups
     ['SD', 'SMP', 'SMA', 'Kampus', 'Layanan Publik'].forEach(cat => {
       categoryLayers[cat] = L.layerGroup().addTo(map);
     });
     floodLayer = L.layerGroup().addTo(map);
     rthLayer = L.layerGroup().addTo(map);
     ppgisLayer = L.layerGroup().addTo(map);
-    errorLayer = L.layerGroup(); // toggled on demand
+    errorLayer = L.layerGroup();
     locateLayer = L.layerGroup().addTo(map);
     measureLayer = L.layerGroup().addTo(map);
 
-    // Populate polygon zones
+    // Polygon Zones
     data.zona.features.forEach(feat => {
       const p = feat.properties;
       const isFlood = p.tipe === 'Kawasan Rawan Banjir';
@@ -179,9 +216,9 @@
       const poly = L.geoJSON(feat, {
         style: {
           color: color,
-          weight: 2.5,
+          weight: 2.2,
           fillColor: color,
-          fillOpacity: isFlood ? 0.22 : 0.28,
+          fillOpacity: isFlood ? 0.18 : 0.24,
           dashArray: isFlood ? '6 5' : null
         }
       });
@@ -198,18 +235,17 @@
       poly.addTo(isFlood ? floodLayer : rthLayer);
     });
 
-    // Populate Stage 2 Error Visualization Layer (50 points)
+    // Stage 2 Error Circles Layer (50 points)
     data.fasilitas.features.forEach(feat => {
       const p = feat.properties;
       const [lngObs, latObs] = feat.geometry.coordinates;
-      // Exaggerate visual vector slightly (x80) only for direction arrow readability while showing real radius info
       const errColor = p.radial_err_m <= 0.7 ? '#34d399' : (p.radial_err_m <= 1.021 ? '#fbbf24' : '#f472b6');
       L.circleMarker([latObs, lngObs], {
-        radius: Math.max(6, Math.min(20, p.radial_err_m * 11)),
+        radius: Math.max(7, Math.min(20, p.radial_err_m * 11)),
         color: errColor,
         weight: 2,
         fillColor: errColor,
-        fillOpacity: 0.28
+        fillOpacity: 0.3
       }).bindPopup(`
         <div class="popup-title">🎯 Uji Posisi: ${p.id} — ${p.nama}</div>
         <div class="popup-grid">
@@ -222,7 +258,6 @@
       `).addTo(errorLayer);
     });
 
-    // Layer Control
     L.control.layers(basemaps, {
       '🔵 SD (Sekolah Dasar)': categoryLayers['SD'],
       '🟢 SMP': categoryLayers['SMP'],
@@ -235,19 +270,13 @@
       '🎯 Sebaran Error Posisi (50 Titik)': errorLayer
     }, { position: 'topright', collapsed: true }).addTo(map);
 
-    // Cursor coordinate readout
     const statCoords = document.getElementById('statCoords');
     map.on('mousemove', e => {
-      statCoords.textContent = e.latlng.lat.toFixed(5) + ', ' + e.latlng.lng.toFixed(5);
+      statCoords.textContent = `Lat ${e.latlng.lat.toFixed(5)}, Lng ${e.latlng.lng.toFixed(5)}`;
     });
 
-    // Map Click Handler for Tools
     map.on('click', handleMapClick);
-
-    // Load saved PPGIS points
     loadSavedPpgis();
-
-    // Render filtered facilities
     renderFacilities();
   }
 
@@ -256,6 +285,7 @@
     markerById = {};
 
     const q = searchQuery.trim().toLowerCase();
+    const totalAll = appData.fasilitas.features.length;
     const filtered = appData.fasilitas.features.filter(feat => {
       const p = feat.properties;
       if (activeCat !== 'ALL' && p.kategori !== activeCat) return false;
@@ -267,19 +297,16 @@
       return true;
     });
 
-    let totalCap = 0;
-    const listEl = document.getElementById('facilityList');
-    listEl.innerHTML = '';
-
     filtered.forEach(feat => {
       const p = feat.properties;
       const [lng, lat] = feat.geometry.coordinates;
-      if (typeof p.kapasitas_pengguna === 'number') totalCap += p.kapasitas_pengguna;
-
       const color = CAT_COLORS[p.kategori] || '#22d3ee';
-      const kapTxt = p.kapasitas_pengguna !== null ? p.kapasitas_pengguna.toLocaleString('id-ID') + ' org' : '<em style="color:var(--amber)">Belum terisi (missing)</em>';
+      const kapTxt = p.kapasitas_pengguna !== null
+        ? p.kapasitas_pengguna.toLocaleString('id-ID') + ' org'
+        : '<em style="color:var(--amber)">Belum terisi (missing)</em>';
 
-      const m = L.marker([lat, lng], { icon: makeCircleIcon(color, 14) })
+      const size = p.kategori === 'Kampus' ? 18 : 14;
+      const m = L.marker([lat, lng], { icon: makeCircleIcon(color, size) })
         .bindPopup(`
           <div class="popup-title">${p.nama}</div>
           <div class="popup-grid">
@@ -295,71 +322,52 @@
         `)
         .bindTooltip(`${p.nama} (${p.kategori})`, { direction: 'top', offset: [0, -8] });
 
-      if (categoryLayers[p.kategori]) {
-        m.addTo(categoryLayers[p.kategori]);
-      }
+      if (categoryLayers[p.kategori]) m.addTo(categoryLayers[p.kategori]);
       markerById[p.id] = { marker: m, lat, lng, feat };
-
-      const item = document.createElement('div');
-      item.className = 'fac-item';
-      item.innerHTML = `<div class="fac-item-name">${p.nama}</div><div class="fac-item-meta">${p.kategori} · ${p.kecamatan} · Err ${p.radial_err_m} m</div>`;
-      item.addEventListener('click', () => {
-        map.setView([lat, lng], 16, { animate: true });
-        m.openPopup();
-      });
-      listEl.appendChild(item);
     });
 
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div style="font-size:0.78rem;color:var(--muted);padding:10px;text-align:center">Tidak ada fasilitas sesuai filter.</div>';
+    document.getElementById('statVisible').textContent = `${filtered.length} / ${totalAll} fasilitas`;
+    if (mode === 'explore') {
+      document.getElementById('mapBanner').innerHTML =
+        `Menampilkan <b>${filtered.length} fasilitas</b> &amp; <b>50 titik uji posisi</b> Kota Medan (CE90 = 1,021 m · Kappa = 0,850).`;
     }
-
-    document.getElementById('statVisible').textContent = filtered.length;
-    document.getElementById('statCapacity').textContent = totalCap > 999 ? (totalCap / 1000).toFixed(1) + 'k' : totalCap;
   }
 
   // Filter Events
-  document.getElementById('searchInput').addEventListener('input', e => {
-    searchQuery = e.target.value;
+  document.getElementById('catFilter').addEventListener('change', e => {
+    activeCat = e.target.value;
     renderFacilities();
   });
   document.getElementById('kecFilter').addEventListener('change', e => {
     activeKec = e.target.value;
     renderFacilities();
   });
-  document.querySelectorAll('#catChips .chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeCat = btn.dataset.cat;
-      document.querySelectorAll('#catChips .chip').forEach(b => b.classList.toggle('active', b === btn));
-      renderFacilities();
-    });
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value;
+    renderFacilities();
   });
 
   // Toolbar Modes
-  const modeLabels = {
-    explore: 'Jelajah',
-    distance: 'Ukur Jarak (Haversine)',
-    area: 'Ukur Luas (Spherical Shoelace)',
-    ppgis: 'Lapor Warga (PPGIS)'
-  };
-  const statMode = document.getElementById('statMode');
-  const statMsg = document.getElementById('statMsg');
-
+  const mapBanner = document.getElementById('mapBanner');
   function setMode(m) {
     mode = m;
-    document.querySelectorAll('.toolbar .btn[data-mode]').forEach(b => {
+    document.querySelectorAll('.gis-controls .btn[data-mode]').forEach(b => {
       b.classList.toggle('active', b.dataset.mode === m);
     });
-    statMode.textContent = modeLabels[m];
     measureLayer.clearLayers();
     measurePoints = [];
-    if (m === 'explore') statMsg.textContent = 'Klik marker atau poligon untuk melihat detail atribut dan uji kualitas.';
-    if (m === 'distance') statMsg.textContent = 'Klik 2 titik atau lebih pada peta untuk menghitung jarak Haversine.';
-    if (m === 'area') statMsg.textContent = 'Klik minimal 3 titik untuk menghitung luas area (Spherical Shoelace).';
-    if (m === 'ppgis') statMsg.textContent = 'Klik lokasi pada peta untuk menambahkan laporan warga (PPGIS).';
+    if (m === 'explore') {
+      renderFacilities();
+    } else if (m === 'distance') {
+      mapBanner.innerHTML = 'Mode <b>Ukur Jarak (Haversine)</b>: Klik 2 titik atau lebih di peta.';
+    } else if (m === 'area') {
+      mapBanner.innerHTML = 'Mode <b>Ukur Luas (Spherical Shoelace)</b>: Klik minimal 3 titik untuk membentuk poligon.';
+    } else if (m === 'ppgis') {
+      mapBanner.innerHTML = 'Mode <b>Lapor Warga (PPGIS)</b>: Klik lokasi di peta untuk menambahkan titik partisipatif.';
+    }
   }
 
-  document.querySelectorAll('.toolbar .btn[data-mode]').forEach(btn => {
+  document.querySelectorAll('.gis-controls .btn[data-mode]').forEach(btn => {
     btn.addEventListener('click', () => setMode(btn.dataset.mode));
   });
 
@@ -381,9 +389,9 @@
           .setLatLng(ll)
           .setContent('Haversine: ' + fmtDist(total))
           .addTo(measureLayer);
-        statMsg.textContent = `Total jarak Haversine: ${fmtDist(total)} (${measurePoints.length} titik).`;
+        mapBanner.innerHTML = `Total jarak Haversine: <b>${fmtDist(total)}</b> (${measurePoints.length} titik).`;
       } else {
-        statMsg.textContent = 'Titik awal diletakkan. Klik titik berikutnya untuk mengukur jarak.';
+        mapBanner.innerHTML = 'Titik awal diletakkan — klik titik berikutnya untuk mengukur jarak.';
       }
     } else if (mode === 'area') {
       measurePoints.push(ll);
@@ -395,9 +403,9 @@
         const poly = L.polygon(measurePoints, { color: '#34d399', weight: 3, fillColor: '#34d399', fillOpacity: 0.24 }).addTo(measureLayer);
         const area = sphericalShoelaceArea(measurePoints);
         poly.bindTooltip('Luas: ' + fmtArea(area), { permanent: true, direction: 'center' }).openTooltip();
-        statMsg.textContent = `Luas Spherical Shoelace: ${fmtArea(area)} (${measurePoints.length} titik).`;
+        mapBanner.innerHTML = `Luas Spherical Shoelace: <b>${fmtArea(area)}</b> (${measurePoints.length} titik).`;
       } else {
-        statMsg.textContent = `Tambahkan ${3 - measurePoints.length} titik lagi untuk membentuk poligon.`;
+        mapBanner.innerHTML = `Tambahkan <b>${3 - measurePoints.length} titik lagi</b> untuk membentuk poligon.`;
       }
     } else if (mode === 'ppgis') {
       pendingPpgisLatLng = ll;
@@ -407,7 +415,7 @@
     }
   }
 
-  // PPGIS Modal & Persistence
+  // PPGIS Persistence
   const PPGIS_KEY = 'medan-sigweb-ppgis-v1';
   function loadSavedPpgis() {
     let items = [];
@@ -416,7 +424,7 @@
     items.forEach(it => addPpgisMarker(it));
   }
   function addPpgisMarker(it) {
-    L.marker([it.lat, it.lng], { icon: makeCircleIcon(CAT_COLORS['PPGIS'], 15) })
+    L.marker([it.lat, it.lng], { icon: makeCircleIcon(CAT_COLORS['PPGIS'], 16) })
       .bindPopup(`
         <div class="popup-title">📌 ${it.name}</div>
         <div class="popup-grid">
@@ -452,17 +460,15 @@
     toast('📌 Laporan partisipatif tersimpan di peta');
   });
 
-  // Geolocation + Nearest Facility Finder
+  // Geolocation
   document.getElementById('btnLocate').addEventListener('click', () => {
-    statMsg.textContent = 'Mencari posisi GPS perangkat Anda…';
+    mapBanner.innerHTML = '🛰️ Mencari posisi GPS perangkat Anda…';
     map.locate({ setView: true, maxZoom: 14, timeout: 8000 });
   });
-  // Geolocation events are bound after initMap via bindMapAuxEvents()
 
   function bindMapAuxEvents() {
     map.on('locationfound', e => {
       locateLayer.clearLayers();
-      // Find nearest school & nearest hospital/public facility
       let nearSchool = null, minSchool = Infinity;
       let nearPub = null, minPub = Infinity;
       appData.fasilitas.features.forEach(f => {
@@ -485,38 +491,45 @@
             <span class="k">Publik/RS Terdekat</span><span class="v">${nearPub} (${fmtDist(minPub)})</span>
           </div>
         `).openPopup();
-      L.circle(e.latlng, { radius: Math.min(e.accuracy, 500), color: '#22d3ee', weight: 1.5, fillColor: '#22d3ee', fillOpacity: 0.12 }).addTo(locateLayer);
-      statMsg.textContent = `Lokasi ditemukan · Pendidikan terdekat: ${nearSchool} (${fmtDist(minSchool)}).`;
+      L.circle(e.latlng, { radius: Math.min(e.accuracy, 500), color: '#22d3ee', weight: 1.5, fillColor: '#22d3ee', fillOpacity: 0.14 }).addTo(locateLayer);
+      mapBanner.innerHTML = `Lokasi ditemukan · Pendidikan terdekat: <b>${nearSchool} (${fmtDist(minSchool)})</b>.`;
       toast('🛰️ Lokasi Anda ditemukan');
     });
 
     map.on('locationerror', () => {
-      statMsg.textContent = 'Geolocation tidak diizinkan/tidak tersedia di peramban ini.';
+      mapBanner.innerHTML = '⚠️ Izin geolocation tidak aktif pada peramban ini.';
       toast('⚠️ Izin lokasi tidak aktif');
     });
   }
 
-  // Toggle Error Layer button
+  // Toggle Error Layer
   document.getElementById('btnToggleError').addEventListener('click', function () {
     showErrorLayer = !showErrorLayer;
     this.classList.toggle('active', showErrorLayer);
     if (showErrorLayer) {
       errorLayer.addTo(map);
-      statMsg.textContent = 'Layer Sebaran Error Posisi (50 titik uji Tahap 2) ditampilkan.';
+      mapBanner.innerHTML = '🎯 Layer <b>Sebaran Error Posisi (50 Titik Uji Tahap 2)</b> aktif — klik lingkaran untuk detail dx/dy.';
       toast('🎯 Sebaran error posisi aktif');
     } else {
       map.removeLayer(errorLayer);
-      statMsg.textContent = 'Layer Sebaran Error Posisi disembunyikan.';
+      renderFacilities();
     }
   });
 
-  // Reset Measure button
+  // Reset Map Measure & Filters
   document.getElementById('btnResetMap').addEventListener('click', () => {
     measureLayer.clearLayers();
     locateLayer.clearLayers();
     measurePoints = [];
-    statMsg.textContent = 'Layer pengukuran & lokasi dibersihkan.';
-    toast('✖ Layer ukur dibersihkan');
+    activeCat = 'ALL';
+    activeKec = 'ALL';
+    searchQuery = '';
+    document.getElementById('catFilter').value = 'ALL';
+    document.getElementById('kecFilter').value = 'ALL';
+    document.getElementById('searchInput').value = '';
+    setMode('explore');
+    map.setView([3.578, 98.675], 13, { animate: true });
+    toast('↺ Peta & filter dibersihkan');
   });
 
   // =========================================================================
@@ -528,7 +541,6 @@
     const comp = data.evaluasi.kelengkapan_dan_topologi;
     const aud = data.evaluasi.audit_7_dimensi;
 
-    // 1. KPI Cards
     const kpiGrid = document.getElementById('kpiGrid');
     const kpis = [
       { lbl: 'RMSE 2D (n=50)', val: pos.rmse_2d.toFixed(3) + ' m', sub: `RMSE_x ${pos.rmse_x.toFixed(3)} m · RMSE_y ${pos.rmse_y.toFixed(3)} m`, cls: 'info' },
@@ -549,27 +561,24 @@
     document.getElementById('txtCe90').textContent = pos.ce90.toFixed(3) + ' m';
     document.getElementById('txtWeightedScore').textContent = aud.skor_terbobot.toFixed(1) + ' / 100';
 
-    // Bias vs Random text
     document.getElementById('biasAnalysisBox').innerHTML = `
       <strong>Diagnosis Pola Error (Bias vs Acak):</strong>
       Mean dx = <span class="mono">+${pos.mean_dx.toFixed(3)} m</span> (|mean|/RMSE_x = ${pos.rasio_bias_x.toFixed(2)}),
       Mean dy = <span class="mono">${pos.mean_dy.toFixed(3)} m</span> (|mean|/RMSE_y = ${pos.rasio_bias_y.toFixed(2)}).
-      Deviasi error acak: σ_x = <span class="mono">${pos.sigma_acak_x.toFixed(3)} m</span>, σ_y = <span class="mono">${pos.sigma_acak_y.toFixed(3)} m</span>.
-      Karena rasio |mean|/RMSE &lt; 0,40, kesalahan didominasi oleh <strong>${pos.dominasi_error}</strong>.
+      Deviasi acak: σ_x = <span class="mono">${pos.sigma_acak_x.toFixed(3)} m</span>, σ_y = <span class="mono">${pos.sigma_acak_y.toFixed(3)} m</span>.
+      Didominasi <strong>${pos.dominasi_error}</strong>.
     `;
 
-    // District summary note
     document.getElementById('districtNote').innerHTML = `
-      <strong>Kesimpulan Spasial Berstrata:</strong> Seluruh 5 kecamatan memenuhi toleransi CE90 ≤ 2,50 m.
-      Akurasi terbaik di <strong>Medan Kota</strong> (CE90 = ${pos.per_kecamatan['Medan Kota'].ce90.toFixed(3)} m)
-      dan nilai tertinggi di <strong>Medan Baru</strong> (CE90 = ${pos.per_kecamatan['Medan Baru'].ce90.toFixed(3)} m) — keduanya masih kurang dari setengah ambang batas.
+      <strong>Kesimpulan Spasial Berstrata:</strong> Seluruh 5 kecamatan lulus toleransi CE90 ≤ 2,50 m.
+      Terbaik di <strong>Medan Kota</strong> (CE90 = ${pos.per_kecamatan['Medan Kota'].ce90.toFixed(3)} m)
+      dan tertinggi di <strong>Medan Baru</strong> (CE90 = ${pos.per_kecamatan['Medan Baru'].ce90.toFixed(3)} m).
     `;
 
-    // 2. Charts
     drawScatterChart(data.fasilitas.features, pos);
     drawDistrictBarChart(pos);
 
-    // 3. Confusion Matrix Table
+    // Confusion Matrix
     const cmWrap = document.getElementById('cmTableWrap');
     let cmHtml = `<table class="data-table"><thead><tr><th>Ref \\ Klasifikasi</th>`;
     cls.kelas.forEach(k => cmHtml += `<th>${k}</th>`);
@@ -586,8 +595,7 @@
     cmHtml += `<td class="mono"><strong>N = ${cls.n_sampel}</strong></td><td>—</td></tr>`;
     cmHtml += `<tr><td><strong>User's Acc (UA)</strong></td>`;
     cls.users_accuracy_pct.forEach(v => cmHtml += `<td class="mono"><strong>${v.toFixed(1)}%</strong></td>`);
-    cmHtml += `<td colspan="2"><span class="badge ok">OA ${cls.overall_accuracy_pct.toFixed(1)}% · κ ${cls.kappa.toFixed(3)}</span></td></tr>`;
-    cmHtml += `</tbody></table>`;
+    cmHtml += `<td colspan="2"><span class="badge ok">OA ${cls.overall_accuracy_pct.toFixed(1)}% · κ ${cls.kappa.toFixed(3)}</span></td></tr></tbody></table>`;
     cmWrap.innerHTML = cmHtml;
 
     document.getElementById('cmSummary').innerHTML = `
@@ -596,9 +604,8 @@
       κ = (Po − Pe)/(1 − Pe) = <span class="mono"><strong>${cls.kappa.toFixed(4)}</strong></span> → <strong>${cls.interpretasi_landis_koch}</strong>.
     `;
 
-    // 4. Audit 7 Dimensions
-    const dimBars = document.getElementById('dimBars');
-    dimBars.innerHTML = aud.dimensi.map(d => `
+    // Audit 7 Dimensions
+    document.getElementById('dimBars').innerHTML = aud.dimensi.map(d => `
       <div class="dim-bar-row">
         <div class="dim-bar-top">
           <span><strong>${d.dimensi}</strong> <span style="color:var(--muted)">(bobot ${d.bobot}%)</span></span>
@@ -610,19 +617,15 @@
     `).join('');
 
     document.getElementById('topoSummary').innerHTML = `
-      <strong>Ringkasan Kelengkapan &amp; Topologi:</strong>
-      Atribut wajib terisi <strong>${comp.sel_terisi}/${comp.total_sel_atribut} (${comp.completeness_atribut_pct}%)</strong>;
-      1 atribut kosong pada <code>F44 (SMPN 37 Medan · kapasitas_pengguna)</code>.
-      Pemeriksaan topologi pada 5 poligon tematik menghasilkan <strong>0 sliver, 0 gap, 0 overlap</strong>, dan <strong>0 duplikasi entitas</strong>.
+      <strong>Kelengkapan &amp; Topologi:</strong>
+      Atribut wajib terisi <strong>${comp.sel_terisi}/${comp.total_sel_atribut} (${comp.completeness_atribut_pct}%)</strong>
+      (1 kosong pada <code>F44 — SMPN 37 Medan</code>). Topologi 5 poligon: <strong>0 sliver, 0 gap, 0 overlap</strong>, 0 duplikasi.
     `;
 
-    // 5. Zona Area Table
-    const zWrap = document.getElementById('zonaTableWrap');
-    zWrap.innerHTML = `
+    // Zona Area Table
+    document.getElementById('zonaTableWrap').innerHTML = `
       <table class="data-table">
-        <thead>
-          <tr><th>ID</th><th>Nama Zona Tematik</th><th>Tipe</th><th>Luas (m²)</th><th>Luas (ha)</th><th>Luas (km²)</th></tr>
-        </thead>
+        <thead><tr><th>ID</th><th>Nama Zona Tematik</th><th>Tipe</th><th>Luas (m²)</th><th>Luas (ha)</th><th>Luas (km²)</th></tr></thead>
         <tbody>
           ${data.evaluasi.zona_luas.map(z => `
             <tr>
@@ -638,11 +641,8 @@
       </table>
     `;
 
-    // 6. 50 Test Points Table
     renderTestPointsTable('ALL');
-    document.getElementById('tblKecFilter').addEventListener('change', e => {
-      renderTestPointsTable(e.target.value);
-    });
+    document.getElementById('tblKecFilter').addEventListener('change', e => renderTestPointsTable(e.target.value));
   }
 
   function renderTestPointsTable(kec) {
@@ -660,7 +660,7 @@
           <td class="mono">${p.dx_m >= 0 ? '+' : ''}${p.dx_m.toFixed(3)}</td>
           <td class="mono">${p.dy_m >= 0 ? '+' : ''}${p.dy_m.toFixed(3)}</td>
           <td class="mono"><span class="badge ${p.radial_err_m <= 1.021 ? 'ok' : 'warn'}">${p.radial_err_m.toFixed(3)} m</span></td>
-          <td><button type="button" class="btn" style="padding:4px 9px;font-size:0.72rem" data-zoom="${p.id}">🔍 Zoom</button></td>
+          <td><button type="button" class="btn" style="height:28px;padding:0 9px;font-size:0.72rem" data-zoom="${p.id}">🔍 Zoom</button></td>
         </tr>
       `;
     }).join('');
@@ -669,9 +669,7 @@
       btn.addEventListener('click', () => {
         const entry = markerById[btn.dataset.zoom];
         if (!entry) return;
-        if (!showErrorLayer) {
-          document.getElementById('btnToggleError').click();
-        }
+        if (!showErrorLayer) document.getElementById('btnToggleError').click();
         document.getElementById('peta-interaktif').scrollIntoView({ behavior: 'smooth' });
         setTimeout(() => {
           map.setView([entry.lat, entry.lng], 16, { animate: true });
@@ -682,7 +680,7 @@
   }
 
   // =========================================================================
-  // CANVAS CHARTS (Theme-aware, Crisp, Zero External Dependency Errors)
+  // CANVAS CHARTS
   // =========================================================================
   function getThemeColor(varName) {
     return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
@@ -695,87 +693,56 @@
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    const txtCol = getThemeColor('--muted') || '#93a7c6';
-    const gridCol = getThemeColor('--line') || '#1f3358';
+    const txtCol = getThemeColor('--muted') || '#94a8c7';
+    const gridCol = getThemeColor('--line') || '#22375c';
     const cyanCol = getThemeColor('--cyan') || '#22d3ee';
     const greenCol = getThemeColor('--green') || '#34d399';
     const amberCol = getThemeColor('--amber') || '#fbbf24';
     const pinkCol = getThemeColor('--pink') || '#f472b6';
 
     const cx = W / 2, cy = H / 2;
-    const maxRange = 2.8; // meters
-    const scale = (Math.min(W, H) * 0.43) / maxRange;
+    const scale = (Math.min(W, H) * 0.43) / 2.8;
 
-    // Axes & Grid
     ctx.strokeStyle = gridCol;
     ctx.lineWidth = 1;
     [-2, -1, 1, 2].forEach(v => {
-      ctx.beginPath();
-      ctx.moveTo(cx + v * scale, 22);
-      ctx.lineTo(cx + v * scale, H - 22);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(30, cy - v * scale);
-      ctx.lineTo(W - 30, cy - v * scale);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + v * scale, 22); ctx.lineTo(cx + v * scale, H - 22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(30, cy - v * scale); ctx.lineTo(W - 30, cy - v * scale); ctx.stroke();
     });
 
-    // Main axes
     ctx.strokeStyle = txtCol;
     ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(30, cy); ctx.lineTo(W - 30, cy);
-    ctx.moveTo(cx, 22); ctx.lineTo(cx, H - 22);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(W - 30, cy); ctx.moveTo(cx, 22); ctx.lineTo(cx, H - 22); ctx.stroke();
 
-    // Tolerance Circle (2.50 m)
     ctx.save();
     ctx.setLineDash([6, 5]);
     ctx.strokeStyle = amberCol;
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, pos.toleransi_ce90_m * scale, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, pos.toleransi_ce90_m * scale, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
 
-    // CE90 Circle
     ctx.strokeStyle = greenCol;
     ctx.lineWidth = 2.2;
-    ctx.fillStyle = 'rgba(52,211,153,0.09)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, pos.ce90 * scale, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
+    ctx.fillStyle = 'rgba(52,211,153,0.1)';
+    ctx.beginPath(); ctx.arc(cx, cy, pos.ce90 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    // Plot 50 points
     features.forEach(f => {
-      const dx = f.properties.dx_m;
-      const dy = f.properties.dy_m;
-      const px = cx + dx * scale;
-      const py = cy - dy * scale;
+      const px = cx + f.properties.dx_m * scale;
+      const py = cy - f.properties.dy_m * scale;
       ctx.fillStyle = cyanCol;
-      ctx.beginPath();
-      ctx.arc(px, py, 4.2, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Mean Bias Point
     const bx = cx + pos.mean_dx * scale;
     const by = cy - pos.mean_dy * scale;
     ctx.fillStyle = pinkCol;
-    ctx.beginPath();
-    ctx.arc(bx, by, 6.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(bx, by, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
 
-    // Labels
     ctx.fillStyle = txtCol;
     ctx.font = 'bold 11px Segoe UI, sans-serif';
     ctx.fillText('dx (m) →', W - 72, cy - 6);
     ctx.fillText('↑ dy (m)', cx + 6, 32);
-
     ctx.fillStyle = greenCol;
     ctx.fillText(`CE90 = ${pos.ce90.toFixed(2)} m`, cx + pos.ce90 * scale * 0.72, cy - pos.ce90 * scale * 0.72 - 4);
     ctx.fillStyle = amberCol;
@@ -791,8 +758,8 @@
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    const txtCol = getThemeColor('--muted') || '#93a7c6';
-    const gridCol = getThemeColor('--line') || '#1f3358';
+    const txtCol = getThemeColor('--muted') || '#94a8c7';
+    const gridCol = getThemeColor('--line') || '#22375c';
     const cyanCol = getThemeColor('--cyan') || '#22d3ee';
     const greenCol = getThemeColor('--green') || '#34d399';
     const amberCol = getThemeColor('--amber') || '#fbbf24';
@@ -803,80 +770,46 @@
     const chartH = H - padT - padB;
     const maxVal = 2.8;
 
-    // Y gridlines
     ctx.font = '11px Consolas, monospace';
     [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(v => {
       const y = padT + chartH - (v / maxVal) * chartH;
-      ctx.strokeStyle = gridCol;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(padL, y);
-      ctx.lineTo(W - padR, y);
-      ctx.stroke();
+      ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
       ctx.fillStyle = txtCol;
       ctx.fillText(v.toFixed(1) + 'm', 6, y + 4);
     });
 
-    // Tolerance line (2.5m)
     const yTol = padT + chartH - (pos.toleransi_ce90_m / maxVal) * chartH;
-    ctx.save();
-    ctx.setLineDash([6, 4]);
-    ctx.strokeStyle = amberCol;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(padL, yTol);
-    ctx.lineTo(W - padR, yTol);
-    ctx.stroke();
-    ctx.restore();
-    ctx.fillStyle = amberCol;
-    ctx.font = 'bold 11px Segoe UI, sans-serif';
+    ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = amberCol; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(padL, yTol); ctx.lineTo(W - padR, yTol); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = amberCol; ctx.font = 'bold 11px Segoe UI, sans-serif';
     ctx.fillText('Batas Toleransi CE90 = 2,50 m', padL + 8, yTol - 6);
 
-    // Bars
     const groupW = chartW / districts.length;
     const barW = Math.min(28, groupW * 0.28);
-
     districts.forEach((d, idx) => {
       const s = pos.per_kecamatan[d];
       const gx = padL + idx * groupW + groupW / 2;
-
-      // RMSE 2D bar
       const hRmse = (s.rmse_2d / maxVal) * chartH;
-      ctx.fillStyle = cyanCol;
-      ctx.fillRect(gx - barW - 3, padT + chartH - hRmse, barW, hRmse);
-
-      // CE90 bar
+      ctx.fillStyle = cyanCol; ctx.fillRect(gx - barW - 3, padT + chartH - hRmse, barW, hRmse);
       const hCe = (s.ce90 / maxVal) * chartH;
-      ctx.fillStyle = greenCol;
-      ctx.fillRect(gx + 3, padT + chartH - hCe, barW, hCe);
+      ctx.fillStyle = greenCol; ctx.fillRect(gx + 3, padT + chartH - hCe, barW, hCe);
 
-      // Value labels
-      ctx.fillStyle = txtCol;
-      ctx.font = '10px Consolas, monospace';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = txtCol; ctx.font = '10px Consolas, monospace'; ctx.textAlign = 'center';
       ctx.fillText(s.rmse_2d.toFixed(2), gx - barW / 2 - 3, padT + chartH - hRmse - 4);
       ctx.fillText(s.ce90.toFixed(2), gx + barW / 2 + 3, padT + chartH - hCe - 4);
-
-      // District label
-      const shortName = d.replace('Medan ', '');
       ctx.font = 'bold 11px Segoe UI, sans-serif';
-      ctx.fillText(shortName, gx, H - 24);
+      ctx.fillText(d.replace('Medan ', ''), gx, H - 24);
     });
 
-    // Legend
     ctx.textAlign = 'left';
-    ctx.fillStyle = cyanCol;
-    ctx.fillRect(padL, 8, 12, 10);
-    ctx.fillStyle = txtCol;
-    ctx.fillText('RMSE 2D (m)', padL + 17, 17);
-
-    ctx.fillStyle = greenCol;
-    ctx.fillRect(padL + 115, 8, 12, 10);
-    ctx.fillStyle = txtCol;
-    ctx.fillText('CE90 (m)', padL + 132, 17);
+    ctx.fillStyle = cyanCol; ctx.fillRect(padL, 8, 12, 10);
+    ctx.fillStyle = txtCol; ctx.fillText('RMSE 2D (m)', padL + 17, 17);
+    ctx.fillStyle = greenCol; ctx.fillRect(padL + 115, 8, 12, 10);
+    ctx.fillStyle = txtCol; ctx.fillText('CE90 (m)', padL + 132, 17);
   }
 
-  // Boot Application
+  // Boot
   loadAllData().then(data => {
     appData = data;
     initMap(data);
