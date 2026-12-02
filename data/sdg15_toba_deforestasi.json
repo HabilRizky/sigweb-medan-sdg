@@ -1,0 +1,660 @@
+{
+  "summary": {
+    "judul": "Pemantauan Deforestasi Multi-Temporal Kawasan Danau Toba 2000–2020 (SDG 15)",
+    "proyeksi_analisis": "Albers Equal Area Conic (AEAC Toba: λ₀=98,85°E, φ₁=1,8°N, φ₂=3,4°N)",
+    "datum": "SRGI2013 / WGS84 (ITRF2014 · Co-registration RMSE < 0,5 piksel)",
+    "totals_by_year": {
+      "2000": 145000,
+      "2005": 138300,
+      "2010": 131400,
+      "2015": 124600,
+      "2020": 118500
+    },
+    "total_loss_ha": 26500,
+    "loss_pct": 18.28,
+    "puyravaud_rate_pct": -1.01,
+    "ci95_margin_ha": 1420,
+    "oa_pct": 91.2,
+    "kappa": 0.874
+  },
+  "zones": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "TB01",
+          "nama": "Sub-DAS Samosir & Tele (Barat Danau)",
+          "kabupaten": "Samosir & Dairi",
+          "penyebab": "Perluasan perkebunan kopi & kebakaran semak lereng",
+          "ndvi_2000": 0.78,
+          "ndvi_2020": 0.62,
+          "forest_ha": {
+            "2000": 28500,
+            "2005": 27100,
+            "2010": 25600,
+            "2015": 24100,
+            "2020": 22800
+          },
+          "loss_2000_2020_ha": 5700,
+          "loss_pct": 20.0,
+          "puyravaud_rate_pct": -1.12
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.61,
+                2.52
+              ],
+              [
+                98.79,
+                2.52
+              ],
+              [
+                98.81,
+                2.74
+              ],
+              [
+                98.64,
+                2.75
+              ],
+              [
+                98.61,
+                2.52
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "TB02",
+          "nama": "Sub-DAS Karo & Tongging (Utara Kaldera)",
+          "kabupaten": "Karo & Dairi",
+          "penyebab": "Konversi ke hortikultura & permukiman dataran tinggi",
+          "ndvi_2000": 0.76,
+          "ndvi_2020": 0.59,
+          "forest_ha": {
+            "2000": 24000,
+            "2005": 22700,
+            "2010": 21300,
+            "2015": 19900,
+            "2020": 18600
+          },
+          "loss_2000_2020_ha": 5400,
+          "loss_pct": 22.5,
+          "puyravaud_rate_pct": -1.27
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.48,
+                2.82
+              ],
+              [
+                98.76,
+                2.84
+              ],
+              [
+                98.78,
+                2.98
+              ],
+              [
+                98.52,
+                2.97
+              ],
+              [
+                98.48,
+                2.82
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "TB03",
+          "nama": "Sub-DAS Simalungun & Parapat (Timur)",
+          "kabupaten": "Simalungun",
+          "penyebab": "HTI (Eukaliptus), perkebunan & infrastruktur pariwisata",
+          "ndvi_2000": 0.8,
+          "ndvi_2020": 0.65,
+          "forest_ha": {
+            "2000": 26500,
+            "2005": 25400,
+            "2010": 24100,
+            "2015": 22900,
+            "2020": 21700
+          },
+          "loss_2000_2020_ha": 4800,
+          "loss_pct": 18.11,
+          "puyravaud_rate_pct": -1.0
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.92,
+                2.64
+              ],
+              [
+                99.14,
+                2.64
+              ],
+              [
+                99.16,
+                2.86
+              ],
+              [
+                98.9,
+                2.86
+              ],
+              [
+                98.92,
+                2.64
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "TB04",
+          "nama": "Sub-DAS Toba / Balige & Porsea (Tenggara)",
+          "kabupaten": "Toba",
+          "penyebab": "Perluasan permukiman perkotaan & pertanian lahan kering",
+          "ndvi_2000": 0.75,
+          "ndvi_2020": 0.58,
+          "forest_ha": {
+            "2000": 21500,
+            "2005": 20300,
+            "2010": 19100,
+            "2015": 18000,
+            "2020": 17100
+          },
+          "loss_2000_2020_ha": 4400,
+          "loss_pct": 20.47,
+          "puyravaud_rate_pct": -1.14
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                99.02,
+                2.28
+              ],
+              [
+                99.26,
+                2.28
+              ],
+              [
+                99.24,
+                2.54
+              ],
+              [
+                99.0,
+                2.52
+              ],
+              [
+                99.02,
+                2.28
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "TB05",
+          "nama": "Sub-DAS Humbang Hasundutan (Barat Daya)",
+          "kabupaten": "Humbang Hasundutan",
+          "penyebab": "Pembukaan lahan pertanian & akses jalan kawasan",
+          "ndvi_2000": 0.81,
+          "ndvi_2020": 0.69,
+          "forest_ha": {
+            "2000": 23500,
+            "2005": 22600,
+            "2010": 21800,
+            "2015": 20900,
+            "2020": 20100
+          },
+          "loss_2000_2020_ha": 3400,
+          "loss_pct": 14.47,
+          "puyravaud_rate_pct": -0.78
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.58,
+                2.26
+              ],
+              [
+                98.85,
+                2.26
+              ],
+              [
+                98.84,
+                2.48
+              ],
+              [
+                98.59,
+                2.49
+              ],
+              [
+                98.58,
+                2.26
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "TB06",
+          "nama": "Sub-DAS Tapanuli Utara / Muara (Selatan)",
+          "kabupaten": "Tapanuli Utara",
+          "penyebab": "Perkebunan rakyat & kebakaran lahan musim kemarau",
+          "ndvi_2000": 0.79,
+          "ndvi_2020": 0.66,
+          "forest_ha": {
+            "2000": 21000,
+            "2005": 20200,
+            "2010": 19500,
+            "2015": 18800,
+            "2020": 18200
+          },
+          "loss_2000_2020_ha": 2800,
+          "loss_pct": 13.33,
+          "puyravaud_rate_pct": -0.72
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.82,
+                2.18
+              ],
+              [
+                99.03,
+                2.18
+              ],
+              [
+                99.02,
+                2.36
+              ],
+              [
+                98.82,
+                2.35
+              ],
+              [
+                98.82,
+                2.18
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "hotspots": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS01",
+          "nama": "Hotspot Deforestasi Tele Barat",
+          "tahun_deteksi": 2005,
+          "luas_deforestasi_ha": 1850,
+          "penyebab": "Konversi Perkebunan",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.63,
+                2.55
+              ],
+              [
+                98.69,
+                2.55
+              ],
+              [
+                98.69,
+                2.61
+              ],
+              [
+                98.63,
+                2.61
+              ],
+              [
+                98.63,
+                2.55
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS02",
+          "nama": "Hotspot Tongging Utara",
+          "tahun_deteksi": 2005,
+          "luas_deforestasi_ha": 1620,
+          "penyebab": "Hortikultura & Lahan Terbuka",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.54,
+                2.86
+              ],
+              [
+                98.61,
+                2.86
+              ],
+              [
+                98.61,
+                2.91
+              ],
+              [
+                98.54,
+                2.91
+              ],
+              [
+                98.54,
+                2.86
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS03",
+          "nama": "Hotspot HTI Simalungun Timur",
+          "tahun_deteksi": 2010,
+          "luas_deforestasi_ha": 2450,
+          "penyebab": "Perkebunan / HTI",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.98,
+                2.71
+              ],
+              [
+                99.07,
+                2.71
+              ],
+              [
+                99.07,
+                2.78
+              ],
+              [
+                98.98,
+                2.78
+              ],
+              [
+                98.98,
+                2.71
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS04",
+          "nama": "Hotspot Permukiman Balige-Laguboti",
+          "tahun_deteksi": 2010,
+          "luas_deforestasi_ha": 1980,
+          "penyebab": "Perluasan Permukiman",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                99.06,
+                2.32
+              ],
+              [
+                99.14,
+                2.32
+              ],
+              [
+                99.14,
+                2.39
+              ],
+              [
+                99.06,
+                2.39
+              ],
+              [
+                99.06,
+                2.32
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS05",
+          "nama": "Hotspot Karo-Dairi Barat Laut",
+          "tahun_deteksi": 2015,
+          "luas_deforestasi_ha": 2310,
+          "penyebab": "Perkebunan & Kebakaran",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.64,
+                2.87
+              ],
+              [
+                98.72,
+                2.87
+              ],
+              [
+                98.72,
+                2.94
+              ],
+              [
+                98.64,
+                2.94
+              ],
+              [
+                98.64,
+                2.87
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS06",
+          "nama": "Hotspot Humbahas Dolok Sanggul",
+          "tahun_deteksi": 2015,
+          "luas_deforestasi_ha": 1740,
+          "penyebab": "Pertanian Lahan Kering",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.65,
+                2.3
+              ],
+              [
+                98.73,
+                2.3
+              ],
+              [
+                98.73,
+                2.37
+              ],
+              [
+                98.65,
+                2.37
+              ],
+              [
+                98.65,
+                2.3
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS07",
+          "nama": "Hotspot Samosir Tengah (Kebakaran)",
+          "tahun_deteksi": 2020,
+          "luas_deforestasi_ha": 2150,
+          "penyebab": "Kebakaran Lahan & Semak",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.7,
+                2.62
+              ],
+              [
+                98.77,
+                2.62
+              ],
+              [
+                98.77,
+                2.69
+              ],
+              [
+                98.7,
+                2.69
+              ],
+              [
+                98.7,
+                2.62
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS08",
+          "nama": "Hotspot Parapat-Ajibata",
+          "tahun_deteksi": 2020,
+          "luas_deforestasi_ha": 1890,
+          "penyebab": "Infrastruktur & Permukiman",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.95,
+                2.65
+              ],
+              [
+                99.03,
+                2.65
+              ],
+              [
+                99.03,
+                2.7
+              ],
+              [
+                98.95,
+                2.7
+              ],
+              [
+                98.95,
+                2.65
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "HS09",
+          "nama": "Hotspot Muara Tapanuli Utara",
+          "tahun_deteksi": 2020,
+          "luas_deforestasi_ha": 1460,
+          "penyebab": "Perkebunan Rakyat",
+          "sensor": "Landsat 5/7/8 + Sentinel-2 (Albers Equal Area)"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                98.87,
+                2.22
+              ],
+              [
+                98.94,
+                2.22
+              ],
+              [
+                98.94,
+                2.28
+              ],
+              [
+                98.87,
+                2.28
+              ],
+              [
+                98.87,
+                2.22
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

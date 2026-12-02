@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="SIG Web Projek SDG Sumatera Utara: Pemetaan Jaringan Air Bersih PDAM Tirtanadi Kota Medan (SDG 6 — ID74 ke WGS84) & Pemantauan Deforestasi Danau Toba 2000–2020 (SDG 15 — Albers Equal Area).">
+  <title>SIG Web Projek SDG Sumatera Utara — SDG 6 (Medan) &amp; SDG 15 (Danau Toba)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tab-pill {
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; height: 36px; padding: 0 14px;
+      border-radius: 9px; border: 1px solid var(--line); background: var(--card-2); color: var(--muted-2);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.18s ease;
+    }
+    .tab-pill:hover { border-color: var(--cyan); color: var(--txt); }
+    .tab-pill.active-sdg6 { background: linear-gradient(135deg, #0e7490, #0284c7); border-color: var(--cyan); color: #fff; }
+    .tab-pill.active-sdg15 { background: linear-gradient(135deg, #047857, #15803d); border-color: var(--green); color: #fff; }
+    .slider-panel {
+      display: none; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 4px 12px; height: 36px;
+    }
+    .slider-panel.show { display: inline-flex; }
+    .slider-panel input[type=range] { width: 150px; accent-color: var(--green); cursor: pointer; }
+    .year-badge {
+      font-family: 'Consolas', monospace; font-weight: 900; font-size: 0.86rem;
+      color: var(--green); min-width: 44px; text-align: center;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .calc-field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .calc-field input { width: 100%; }
+    .calc-out {
+      background: var(--surface); border: 1px solid var(--cyan-bd); border-radius: 10px;
+      padding: 10px 14px; font-size: 0.82rem; color: var(--txt);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;
+    }
+    .calc-out b { color: var(--cyan); font-family: 'Consolas', monospace; }
+    .hidden-ctrl { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('medan-sigweb-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- TOP HEADER & PROJECT SWITCHER -->
+  <header class="gis-header" aria-label="Toolbar Utama Projek SDG Sumatera Utara">
+    <div class="gis-header-top">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">🌋</div>
+        <div>
+          <div class="brand-title">SIG Web Projek SDG Sumatera Utara — Geodesi &amp; Keberlanjutan</div>
+          <div class="brand-sub">Habil Rizky Tazir (241712030) · Dr. Syahriol Sitorus, M.IT · SDG 6 (Medan) &amp; SDG 15 (Danau Toba)</div>
+        </div>
+        <span class="count-pill" id="activeBadge">SDG 6 · PDAM Medan</span>
+      </div>
+      <div class="header-right">
+        <a class="btn" href="index.html">🏫 SIG Web Medan (Tahap 1 &amp; 2)</a>
+        <a class="btn qa-btn" href="#analisis-geodesi">📊 Panel Analisis</a>
+        <button class="theme-btn" id="btnTheme" type="button" aria-label="Ganti tema" title="Ganti Mode Terang/Gelap">🌙</button>
+      </div>
+    </div>
+
+    <div class="gis-controls" role="toolbar" aria-label="Kontrol Peta SDG 6 dan SDG 15">
+      <div class="mode-tabs">
+        <button type="button" class="tab-pill active-sdg6" id="tabSdg6">🌊 Projek SDG 6: PDAM Tirtanadi Medan</button>
+        <button type="button" class="tab-pill" id="tabSdg15">🌲 Projek SDG 15: Deforestasi Danau Toba</button>
+      </div>
+
+      <!-- SDG 6 Controls -->
+      <button type="button" class="btn warn active" id="btnToggleId74">⚠️ Pipa Lama ID74 (1990-an)</button>
+      <button type="button" class="btn active" id="btnToggleShift">🔀 Vektor Pergeseran Helmert</button>
+
+      <!-- SDG 15 Controls -->
+      <div class="slider-panel" id="tobaSliderWrap">
+        <span style="font-size:0.74rem;font-weight:800;color:var(--muted)">Epoch:</span>
+        <input type="range" id="yearSlider" min="0" max="4" step="1" value="4" aria-label="Pilih tahun pemantauan Danau Toba">
+        <span class="year-badge" id="yearLabel">2020</span>
+        <button type="button" class="btn ok" id="btnPlayToba" style="height:26px;padding:0 10px;font-size:0.72rem">▶ Play</button>
+      </div>
+      <button type="button" class="btn hidden-ctrl" id="btnToggleUtm">🌐 Grid UTM 47N / 48N</button>
+
+      <button type="button" class="btn" id="btnFitActive">🎯 Reset Tampilan</button>
+    </div>
+  </header>
+
+  <!-- FULL-VIEWPORT MAP -->
+  <div id="peta-sumut" class="map-stage" role="region" aria-label="Peta Interaktif SDG 6 Medan dan SDG 15 Danau Toba">
+    <div id="sumutMap"></div>
+
+    <div class="map-banner" id="sumutBanner" aria-live="polite">
+      <b>SDG 6 — PDAM Tirtanadi Medan:</b> Transformasi ID74 → WGS84 (Helmert 7-Parameter) menurunkan RMSE dari <b>26,55 m</b> menjadi <b>0,212 m</b>.
+    </div>
+
+    <aside class="floating-legend" aria-label="Legenda Peta Projek SDG Sumut">
+      <div class="fl-head">
+        <h3 id="legendTitle">Legenda SDG 6</h3>
+        <button type="button" class="fl-toggle" id="btnLegendToggle">Sembunyikan ▾</button>
+      </div>
+      <div class="fl-body" id="legendBody"></div>
+    </aside>
+
+    <div class="coords-pill" id="statCoords">Lat 3.58000, Lng 98.67500</div>
+  </div>
+
+  <!-- ANALYTICAL DASHBOARD BELOW MAP -->
+  <main class="wrap" id="analisis-geodesi">
+
+    <!-- ================= SDG 6 ANALYSIS ================= -->
+    <section id="sec-sdg6" aria-labelledby="h-sdg6">
+      <div class="sec-head">
+        <div class="sec-title">
+          <div class="sec-ico" aria-hidden="true">🌊</div>
+          <div>
+            <h2 id="h-sdg6">Projek SDG 6 — Integrasi Datum ID74 → WGS84 &amp; Profil Elevasi PDAM Tirtanadi Medan</h2>
+            <p class="sec-sub">Transformasi Helmert 7-Parameter (Bursa-Wolf), proyeksi UTM Zona 47N (EPSG:32647), dan konversi tinggi ortometrik H = h − N (INAGEOID2020).</p>
+          </div>
+        </div>
+        <a class="btn" href="PROJEK_SDG_SUMUT_SDG6_DAN_SDG15_Habil_Rizky_Tazir_241712030.pdf" target="_blank" rel="noopener">📄 Unduh Laporan PDF</a>
+      </div>
+
+      <div class="kpi-grid" id="sdg6Kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📈 Profil Elevasi Memanjang Pipa (Ortometrik H vs Ellipsoidal GPS h)</h3>
+          <p class="desc">Menunjukkan perbedaan tinggi ellipsoidal GPS (<i>h</i>) dan tinggi ortometrik sebenarnya (<i>H = h − N</i>, dengan undulasi geoid Medan <i>N ≈ −17,2 m</i>) dari hulu IPA Delitua ke hilir Belawan.</p>
+          <div class="chart-box">
+            <canvas id="elevCanvas" width="560" height="310" aria-label="Grafik profil elevasi jaringan pipa PDAM Medan"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🧮 Kalkulator Geodesi Interaktif (ID74 → WGS84 &amp; Tinggi Ortometrik)</h3>
+          <p class="desc">Uji konversi tinggi GPS (<i>h</i>) ke tinggi ortometrik (<i>H = h − N</i>) serta estimasi pergeseran horizontal datum ID74 ke WGS84 di Kota Medan.</p>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="inLat">Lintang ID74 (°LU)</label>
+              <input id="inLat" class="ctrl-input" type="number" step="0.0001" value="3.5680" style="max-width:100%">
+            </div>
+            <div class="calc-field">
+              <label for="inLng">Bujur ID74 (°BT)</label>
+              <input id="inLng" class="ctrl-input" type="number" step="0.0001" value="98.6580" style="max-width:100%">
+            </div>
+            <div class="calc-field">
+              <label for="inH">Tinggi Ellipsoidal GPS h (m)</label>
+              <input id="inH" class="ctrl-input" type="number" step="0.05" value="11.45" style="max-width:100%">
+            </div>
+            <div class="calc-field">
+              <label for="inN">Undulasi Geoid N (m)</label>
+              <input id="inN" class="ctrl-input" type="number" step="0.05" value="-17.20" style="max-width:100%">
+            </div>
+          </div>
+          <button type="button" class="btn active" id="btnCalcGeo" style="margin-bottom:10px">▶ Hitung Transformasi &amp; Elevasi</button>
+          <div class="calc-out" id="calcOut"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3>📋 8 Titik Sekutu &amp; Simpul Jaringan PDAM Tirtanadi (ID74 vs WGS84 UTM 47N)</h3>
+        <p class="desc">Klik "Zoom" untuk melihat perbandingan jalur pipa ID74 (putus-putus) dan WGS84 (solid) secara dekat di peta.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Simpul Jaringan</th><th>UTM 47N (E, N)</th><th>h GPS (m)</th><th>N Geoid (m)</th><th>H Ortometrik</th><th>Geser ID74</th><th>Residual Helmert</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="sdg6TableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SDG 15 ANALYSIS ================= -->
+    <section id="sec-sdg15" aria-labelledby="h-sdg15">
+      <div class="sec-head">
+        <div class="sec-title">
+          <div class="sec-ico" aria-hidden="true">🌲</div>
+          <div>
+            <h2 id="h-sdg15">Projek SDG 15 — Pemantauan Deforestasi Multi-Temporal Kawasan Danau Toba (2000–2020)</h2>
+            <p class="sec-sub">Solusi proyeksi Albers Equal Area Conic lintas zona UTM 47N/48N, harmonisasi Landsat 5/7/8 + Sentinel-2, laju Puyravaud, &amp; estimasi luas Olofsson.</p>
+          </div>
+        </div>
+        <button type="button" class="btn ok" id="btnJumpToba">🌲 Lihat Peta Danau Toba</button>
+      </div>
+
+      <div class="kpi-grid" id="sdg15Kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📉 Tren Tutupan Hutan &amp; Deforestasi Kumulatif Kawasan Toba (2000–2020)</h3>
+          <p class="desc">Luas hutan dihitung dalam proyeksi <b>Albers Equal Area Conic</b> (0% distorsi luas) dari 5 epoch citra multi-sensor (2000–2020).</p>
+          <div class="chart-box">
+            <canvas id="tobaCanvas" width="560" height="310" aria-label="Grafik tren tutupan hutan Danau Toba 2000 sampai 2020"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🌐 Mengapa Albers Equal Area Conic Dipilih (Solusi Multi-Zona UTM 47N &amp; 48N)?</h3>
+          <p class="desc">Perbandingan sistem proyeksi untuk analisis luas deforestasi 20 tahun di Sumatera Utara:</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Kriteria</th><th>UTM 47N &amp; 48N Terpisah</th><th>Forced Single UTM</th><th>Albers Equal Area (AEAC)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Kesatuan Wilayah</strong></td><td>Terpecah di batas 102°BT</td><td>1 zona</td><td><span class="badge ok">1 kesatuan mulus</span></td></tr>
+                <tr><td><strong>Akurasi Luas</strong></td><td>Distorsi skala tepi zona</td><td>Distorsi membesar</td><td><span class="badge ok">Eksak (0% distorsi luas)</span></td></tr>
+                <tr><td><strong>Mosaik 2000–2020</strong></td><td>Rumit (gap/overlap)</td><td>Sedang</td><td><span class="badge ok">Konsisten 30m × 30m</span></td></tr>
+                <tr><td><strong>Rekomendasi</strong></td><td>Peta kerja blok lokal</td><td>Navigasi cepat</td><td><span class="badge ok">Analisis SDG 15 &amp; Karbon</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px;font-size:0.79rem;color:var(--muted-2)">
+            <strong>Parameter AEAC Toba:</strong> Datum SRGI2013/WGS84 · λ₀ = 98,85°BT · φ₀ = 2,60°LU · φ₁ = 1,80°LU · φ₂ = 3,40°LU · Ko-registrasi multi-temporal RMSE &lt; 0,5 piksel (&lt; 15 m).
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3>📋 Statistik Deforestasi 6 Sub-DAS Kawasan Danau Toba (2000–2020)</h3>
+        <p class="desc">Klik "Zoom" untuk meninjau sub-DAS terkait langsung pada peta Danau Toba.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Sub-DAS Kawasan Toba</th><th>Hutan 2000 (ha)</th><th>Hutan 2020 (ha)</th><th>Deforestasi (ha)</th><th>Laju Puyravaud</th><th>Penyebab Dominan</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="sdg15TableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>SIG Web Projek SDG Sumatera Utara (SDG 6 &amp; SDG 15)</strong> · Habil Rizky Tazir (241712030) · Dosen Pengampu: <strong>Dr. Syahriol Sitorus, M.IT</strong><br>
+    Terhubung dengan <a href="index.html" style="color:var(--cyan)">SIG Web Fasilitas Pendidikan &amp; Layanan Publik Kota Medan (Proyek Tahap 1 &amp; 2)</a>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite">OK</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/sumut-data-bundle.js"></script>
+  <script src="js/sumut-app.js"></script>
+</body>
+</html>

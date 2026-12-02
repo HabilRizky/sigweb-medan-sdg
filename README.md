@@ -1,7 +1,8 @@
 # SIG Web Pemetaan Fasilitas Pendidikan & Layanan Publik Kota Medan
 **Proyek Tahap 1 (Sub-CPMK 7) & Proyek Tahap 2 (Sub-CPMK 8) — Pengembangan SIG Web**  
 Mahasiswa: **Habil Rizky Tazir (NIM: 241712030)** · Dosen Pengampu: **Dr. Syahriol Sitorus, M.IT** · Keterkaitan: **SDG 4, SDG 9, SDG 11, SDG 12**  
-🌐 **Live Demo (GitHub Pages):** https://habilrizky.github.io/sigweb-medan-sdg/
+🌐 **Live Demo Utama (Tahap 1 & 2 — Medan):** https://habilrizky.github.io/sigweb-medan-sdg/  
+🌋 **Live Demo Projek SDG Sumatera Utara (SDG 6 PDAM Medan & SDG 15 Danau Toba):** https://habilrizky.github.io/sigweb-medan-sdg/sumut-sdg.html
 
 ---
 

@@ -1,0 +1,658 @@
+{
+  "summary": {
+    "judul": "Integrasi Jaringan Air Bersih PDAM Tirtanadi Kota Medan (SDG 6)",
+    "n_titik_sekutu": 8,
+    "rmse_sebelum_m": 26.55,
+    "rmse_sesudah_m": 0.212,
+    "ce90_sesudah_m": 0.322,
+    "toleransi_utilitas_m": 0.75,
+    "datum_asal": "ID74 (Ellipsoid GRS67)",
+    "datum_target": "SRGI2013 / WGS84 — UTM Zona 47N (EPSG:32647)",
+    "model_geoid": "INAGEOID2020 (N ≈ -16,95 s.d. -17,35 m di Medan)",
+    "profil_elevasi": [
+      {
+        "label": "IPA Delitua",
+        "km": 0.0,
+        "H": 42.8,
+        "h": 25.45
+      },
+      {
+        "label": "Medan Johor",
+        "km": 2.9,
+        "H": 33.4,
+        "h": 16.12
+      },
+      {
+        "label": "Medan Baru",
+        "km": 6.8,
+        "H": 28.65,
+        "h": 11.45
+      },
+      {
+        "label": "Reservoir Kota",
+        "km": 10.1,
+        "H": 23.1,
+        "h": 5.95
+      },
+      {
+        "label": "Medan Tembung",
+        "km": 14.2,
+        "H": 18.2,
+        "h": 1.12
+      },
+      {
+        "label": "Medan Belawan",
+        "km": 20.5,
+        "H": 4.3,
+        "h": -12.65
+      }
+    ]
+  },
+  "nodes": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N01",
+          "nama": "IPA Delitua (Sumber Hulu)",
+          "tipe": "IPA",
+          "kecamatan": "Medan Johor / Delitua",
+          "dma": "Transmisi Selatan",
+          "lat_wgs84": 3.5085,
+          "lng_wgs84": 98.6865,
+          "lat_id74": 3.508372,
+          "lng_id74": 98.686696,
+          "utm47n_e": 465180.52,
+          "utm47n_n": 387793.7,
+          "h_ellipsoidal_m": 25.45,
+          "N_geoid_m": -17.35,
+          "H_ortometrik_m": 42.8,
+          "tekanan_bar": 4.6,
+          "geser_id74_m": 26.02,
+          "residual_helmert_m": 0.18
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.6865,
+            3.5085
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N02",
+          "nama": "Booster & Gate Valve Medan Johor",
+          "tipe": "Valve",
+          "kecamatan": "Medan Johor",
+          "dma": "DMA Johor",
+          "lat_wgs84": 3.5345,
+          "lng_wgs84": 98.681,
+          "lat_id74": 3.534374,
+          "lng_id74": 98.681202,
+          "utm47n_e": 464570.64,
+          "utm47n_n": 390667.47,
+          "h_ellipsoidal_m": 16.12,
+          "N_geoid_m": -17.28,
+          "H_ortometrik_m": 33.4,
+          "tekanan_bar": 3.8,
+          "geser_id74_m": 26.36,
+          "residual_helmert_m": 0.22
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.681,
+            3.5345
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N03",
+          "nama": "IPA Sunggal (Sumber Barat)",
+          "tipe": "IPA",
+          "kecamatan": "Medan Sunggal",
+          "dma": "Transmisi Barat",
+          "lat_wgs84": 3.5712,
+          "lng_wgs84": 98.6155,
+          "lat_id74": 3.571066,
+          "lng_id74": 98.615708,
+          "utm47n_e": 457297.66,
+          "utm47n_n": 394723.92,
+          "h_ellipsoidal_m": 18.98,
+          "N_geoid_m": -17.22,
+          "H_ortometrik_m": 36.2,
+          "tekanan_bar": 4.5,
+          "geser_id74_m": 27.43,
+          "residual_helmert_m": 0.19
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.6155,
+            3.5712
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N04",
+          "nama": "Simpul Distribusi Medan Baru / USU",
+          "tipe": "Junction",
+          "kecamatan": "Medan Baru",
+          "dma": "DMA Padang Bulan",
+          "lat_wgs84": 3.568,
+          "lng_wgs84": 98.658,
+          "lat_id74": 3.567872,
+          "lng_id74": 98.658198,
+          "utm47n_e": 462017.56,
+          "utm47n_n": 394370.22,
+          "h_ellipsoidal_m": 11.45,
+          "N_geoid_m": -17.2,
+          "H_ortometrik_m": 28.65,
+          "tekanan_bar": 3.2,
+          "geser_id74_m": 26.13,
+          "residual_helmert_m": 0.21
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.658,
+            3.568
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N05",
+          "nama": "Reservoir Induk Medan Kota",
+          "tipe": "Reservoir",
+          "kecamatan": "Medan Kota",
+          "dma": "DMA Pusat Kota",
+          "lat_wgs84": 3.5815,
+          "lng_wgs84": 98.6845,
+          "lat_id74": 3.581376,
+          "lng_id74": 98.684694,
+          "utm47n_e": 464961.16,
+          "utm47n_n": 395862.37,
+          "h_ellipsoidal_m": 5.95,
+          "N_geoid_m": -17.15,
+          "H_ortometrik_m": 23.1,
+          "tekanan_bar": 3.5,
+          "geser_id74_m": 25.49,
+          "residual_helmert_m": 0.16
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.6845,
+            3.5815
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N06",
+          "nama": "Meter Induk DMA Medan Helvetia",
+          "tipe": "Meter DMA",
+          "kecamatan": "Medan Helvetia",
+          "dma": "DMA Helvetia",
+          "lat_wgs84": 3.6065,
+          "lng_wgs84": 98.637,
+          "lat_id74": 3.606369,
+          "lng_id74": 98.637205,
+          "utm47n_e": 459687.0,
+          "utm47n_n": 398625.62,
+          "h_ellipsoidal_m": 2.3,
+          "N_geoid_m": -17.1,
+          "H_ortometrik_m": 19.4,
+          "tekanan_bar": 2.7,
+          "geser_id74_m": 27.02,
+          "residual_helmert_m": 0.25
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.637,
+            3.6065
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N07",
+          "nama": "Booster Pump Medan Tembung",
+          "tipe": "Booster",
+          "kecamatan": "Medan Tembung",
+          "dma": "DMA Tembung",
+          "lat_wgs84": 3.6025,
+          "lng_wgs84": 98.714,
+          "lat_id74": 3.602373,
+          "lng_id74": 98.714197,
+          "utm47n_e": 468238.1,
+          "utm47n_n": 398183.5,
+          "h_ellipsoidal_m": 1.12,
+          "N_geoid_m": -17.08,
+          "H_ortometrik_m": 18.2,
+          "tekanan_bar": 3.1,
+          "geser_id74_m": 25.99,
+          "residual_helmert_m": 0.24
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.714,
+            3.6025
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "N08",
+          "nama": "Titik Distribusi Hilir Medan Belawan",
+          "tipe": "Distribusi",
+          "kecamatan": "Medan Marelan / Belawan",
+          "dma": "DMA Utara-Pesisir",
+          "lat_wgs84": 3.672,
+          "lng_wgs84": 98.678,
+          "lat_id74": 3.671863,
+          "lng_id74": 98.678211,
+          "utm47n_e": 464242.86,
+          "utm47n_n": 405865.32,
+          "h_ellipsoidal_m": -12.65,
+          "N_geoid_m": -16.95,
+          "H_ortometrik_m": 4.3,
+          "tekanan_bar": 1.9,
+          "geser_id74_m": 27.85,
+          "residual_helmert_m": 0.23
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            98.678,
+            3.672
+          ]
+        }
+      }
+    ]
+  },
+  "pipes_wgs84": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P01",
+          "nama": "Pipa Transmisi Utama Delitua - Johor",
+          "diameter_mm": 600,
+          "material": "DCIP",
+          "tahun_pasang": 1992,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 2954.8,
+          "elevasi_hulu_m": 42.8,
+          "elevasi_hilir_m": 33.4,
+          "beda_tinggi_m": 9.4,
+          "kemiringan_pct": 0.318,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.6865,
+              3.5085
+            ],
+            [
+              98.681,
+              3.5345
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P02",
+          "nama": "Pipa Transmisi Johor - Reservoir Kota",
+          "diameter_mm": 500,
+          "material": "DCIP",
+          "tahun_pasang": 1994,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 5240.6,
+          "elevasi_hulu_m": 33.4,
+          "elevasi_hilir_m": 23.1,
+          "beda_tinggi_m": 10.3,
+          "kemiringan_pct": 0.197,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.681,
+              3.5345
+            ],
+            [
+              98.6845,
+              3.5815
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P03",
+          "nama": "Pipa Transmisi IPA Sunggal - Medan Baru",
+          "diameter_mm": 600,
+          "material": "DCIP",
+          "tahun_pasang": 1991,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 4730.0,
+          "elevasi_hulu_m": 36.2,
+          "elevasi_hilir_m": 28.65,
+          "beda_tinggi_m": 7.55,
+          "kemiringan_pct": 0.16,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.6155,
+              3.5712
+            ],
+            [
+              98.658,
+              3.568
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P04",
+          "nama": "Pipa Distribusi Medan Baru - Reservoir Kota",
+          "diameter_mm": 400,
+          "material": "HDPE",
+          "tahun_pasang": 2018,
+          "sumber_data": "GPS RTK (WGS84)",
+          "panjang_m": 3301.9,
+          "elevasi_hulu_m": 28.65,
+          "elevasi_hilir_m": 23.1,
+          "beda_tinggi_m": 5.55,
+          "kemiringan_pct": 0.168,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.658,
+              3.568
+            ],
+            [
+              98.6845,
+              3.5815
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P05",
+          "nama": "Pipa Distribusi IPA Sunggal - Helvetia",
+          "diameter_mm": 350,
+          "material": "PVC",
+          "tahun_pasang": 1996,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 4593.5,
+          "elevasi_hulu_m": 36.2,
+          "elevasi_hilir_m": 19.4,
+          "beda_tinggi_m": 16.8,
+          "kemiringan_pct": 0.366,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.6155,
+              3.5712
+            ],
+            [
+              98.637,
+              3.6065
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P06",
+          "nama": "Pipa Distribusi Reservoir Kota - Tembung",
+          "diameter_mm": 400,
+          "material": "HDPE",
+          "tahun_pasang": 2021,
+          "sumber_data": "GPS RTK (WGS84)",
+          "panjang_m": 4021.3,
+          "elevasi_hulu_m": 23.1,
+          "elevasi_hilir_m": 18.2,
+          "beda_tinggi_m": 4.9,
+          "kemiringan_pct": 0.122,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.6845,
+              3.5815
+            ],
+            [
+              98.714,
+              3.6025
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P07",
+          "nama": "Pipa Transmisi Utara Kota - Belawan",
+          "diameter_mm": 450,
+          "material": "DCIP",
+          "tahun_pasang": 1995,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 10089.0,
+          "elevasi_hulu_m": 23.1,
+          "elevasi_hilir_m": 4.3,
+          "beda_tinggi_m": 18.8,
+          "kemiringan_pct": 0.186,
+          "datum": "WGS84 / SRGI2013 (Terintegrasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.6845,
+              3.5815
+            ],
+            [
+              98.678,
+              3.672
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "pipes_id74": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P01",
+          "nama": "Pipa Transmisi Utama Delitua - Johor",
+          "diameter_mm": 600,
+          "material": "DCIP",
+          "tahun_pasang": 1992,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 2954.8,
+          "elevasi_hulu_m": 42.8,
+          "elevasi_hilir_m": 33.4,
+          "beda_tinggi_m": 9.4,
+          "kemiringan_pct": 0.318,
+          "datum": "ID74 (Arsip 1990-an — Belum Transformasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.686696,
+              3.508372
+            ],
+            [
+              98.681202,
+              3.534374
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P02",
+          "nama": "Pipa Transmisi Johor - Reservoir Kota",
+          "diameter_mm": 500,
+          "material": "DCIP",
+          "tahun_pasang": 1994,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 5240.6,
+          "elevasi_hulu_m": 33.4,
+          "elevasi_hilir_m": 23.1,
+          "beda_tinggi_m": 10.3,
+          "kemiringan_pct": 0.197,
+          "datum": "ID74 (Arsip 1990-an — Belum Transformasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.681202,
+              3.534374
+            ],
+            [
+              98.684694,
+              3.581376
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P03",
+          "nama": "Pipa Transmisi IPA Sunggal - Medan Baru",
+          "diameter_mm": 600,
+          "material": "DCIP",
+          "tahun_pasang": 1991,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 4730.0,
+          "elevasi_hulu_m": 36.2,
+          "elevasi_hilir_m": 28.65,
+          "beda_tinggi_m": 7.55,
+          "kemiringan_pct": 0.16,
+          "datum": "ID74 (Arsip 1990-an — Belum Transformasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.615708,
+              3.571066
+            ],
+            [
+              98.658198,
+              3.567872
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P05",
+          "nama": "Pipa Distribusi IPA Sunggal - Helvetia",
+          "diameter_mm": 350,
+          "material": "PVC",
+          "tahun_pasang": 1996,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 4593.5,
+          "elevasi_hulu_m": 36.2,
+          "elevasi_hilir_m": 19.4,
+          "beda_tinggi_m": 16.8,
+          "kemiringan_pct": 0.366,
+          "datum": "ID74 (Arsip 1990-an — Belum Transformasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.615708,
+              3.571066
+            ],
+            [
+              98.637205,
+              3.606369
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "id": "P07",
+          "nama": "Pipa Transmisi Utara Kota - Belawan",
+          "diameter_mm": 450,
+          "material": "DCIP",
+          "tahun_pasang": 1995,
+          "sumber_data": "ID74 -> WGS84",
+          "panjang_m": 10089.0,
+          "elevasi_hulu_m": 23.1,
+          "elevasi_hilir_m": 4.3,
+          "beda_tinggi_m": 18.8,
+          "kemiringan_pct": 0.186,
+          "datum": "ID74 (Arsip 1990-an — Belum Transformasi)"
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              98.684694,
+              3.581376
+            ],
+            [
+              98.678211,
+              3.671863
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}
