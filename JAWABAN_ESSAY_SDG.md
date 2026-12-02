@@ -3,8 +3,8 @@
 **Mata Kuliah:** Pengembangan SIG Web  
 **Sub-CPMK 7:** Implementasi SIG Web (Leaflet/OpenLayers) · **SDG 9 & SDG 11**  
 **Dosen Pengampu:** Dr. Syahriol Sitorus, M.IT  
-**Nama Mahasiswa:** Habil Rizky  
-**NIM:** *(Isi NIM Anda)*  
+**Nama Mahasiswa:** Habil Rizky Tazir
+**NIM:** 241712030
 
 ---
 

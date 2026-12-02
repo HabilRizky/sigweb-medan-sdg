@@ -7,9 +7,10 @@
 | **Dosen Pengampu** | Dr. Syahriol Sitorus, M.IT |
 | **Sub-CPMK** | Sub-CPMK 7 (Implementasi SIG Web · Proyek Tahap 1) & Sub-CPMK 8 (Evaluasi Kualitas Data & Hasil Analisis · Proyek Tahap 2) |
 | **Keterkaitan SDG** | SDG 4 (Pendidikan Berkualitas), SDG 9 (Industri, Inovasi & Infrastruktur), SDG 11 (Kota Berkelanjutan), SDG 12 (Konsumsi & Produksi Bertanggung Jawab) |
-| **Nama Mahasiswa** | Habil Rizky |
-| **NIM** | *(Isi NIM Anda)* |
-| **Kelas / Program Studi** | *(Isi Kelas / Prodi Anda)* |
+| **Nama Mahasiswa** | Habil Rizky Tazir |
+| **NIM** | 241712030 |
+| **Link Live Demo (GitHub Pages)** | https://habilrizky.github.io/sigweb-medan-sdg/ |
+| **Link Repository GitHub** | https://github.com/HabilRizky/sigweb-medan-sdg |
 
 ---
 
