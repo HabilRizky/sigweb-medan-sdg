@@ -147,11 +147,11 @@
       zoomControl: true
     });
 
-    // CARTO Voyager works reliably on BOTH file:// and HTTPS without 403 Referer block!
-    const cartoVoyager = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 20,
-      subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    // Tested basemaps (100% free, NO API key, working on BOTH file:// and HTTPS GitHub Pages!)
+    const osmHot = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      subdomains: 'abc',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, Tiles style by Humanitarian OSM'
     });
 
     const osmStandard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -159,40 +159,45 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
     });
 
-    const cartoDark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 20,
-      subdomains: 'abcd',
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+    const esriStreet = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri — Source: Esri, OpenStreetMap &amp; GIS Community'
+    });
+
+    const esriDark = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 16,
+      attribution: 'Tiles &copy; Esri — Dark Gray Canvas'
     });
 
     const esriSat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
-      attribution: 'Tiles &copy; Esri'
+      attribution: 'Tiles &copy; Esri — World Imagery'
     });
 
-    // Auto-fallback: if OSM returns 403 (e.g. opened via file://), switch seamlessly to CARTO Voyager
+    // Auto-fallback: if OSM Standard ever errors (e.g. 403 on file://), switch seamlessly to OSM HOT
     let osmFallbackTriggered = false;
     osmStandard.on('tileerror', () => {
       if (!osmFallbackTriggered && map.hasLayer(osmStandard)) {
         osmFallbackTriggered = true;
         map.removeLayer(osmStandard);
-        cartoVoyager.addTo(map);
-        toast('🗺️ Beralih otomatis ke CARTO Voyager (anti-403 lokal)');
+        osmHot.addTo(map);
+        toast('🗺️ Beralih otomatis ke OSM Humanitarian');
       }
     });
 
-    // Use CARTO Voyager on file:// so it NEVER shows 403; on HTTPS/localhost use OSM Standard (like standard OSM look) with Voyager ready!
+    // Use OSM HOT on file:// (no Referer block, no API key); use OSM Standard on HTTPS/localhost
     const isFileProtocol = window.location.protocol === 'file:';
     if (isFileProtocol) {
-      cartoVoyager.addTo(map);
+      osmHot.addTo(map);
     } else {
       osmStandard.addTo(map);
     }
 
     const basemaps = {
-      'Peta Jalan (CARTO Voyager)': cartoVoyager,
+      'OpenStreetMap (HOT)': osmHot,
       'OpenStreetMap Standard': osmStandard,
-      'CARTO Dark': cartoDark,
+      'Esri World Street': esriStreet,
+      'Esri Dark Canvas': esriDark,
       'Esri Satellite': esriSat
     };
 
@@ -278,6 +283,12 @@
     map.on('click', handleMapClick);
     loadSavedPpgis();
     renderFacilities();
+
+    // Frame all 50 Medan points cleanly in the viewport
+    const allLatLngs = data.fasilitas.features.map(f => [f.geometry.coordinates[1], f.geometry.coordinates[0]]);
+    if (allLatLngs.length) {
+      map.fitBounds(allLatLngs, { padding: [55, 55], maxZoom: 13 });
+    }
   }
 
   function renderFacilities() {
